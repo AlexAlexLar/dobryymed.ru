@@ -25,15 +25,13 @@
 
   <!-- Favicon -->
   <link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/icons/favicon-16x16.png">
   <link rel="manifest" href="/images/icons/site.webmanifest">
   <link rel="shortcut icon" href="/images/icons/favicon.ico">
   <meta name="msapplication-TileColor" content="#f9c74f">
   <meta name="theme-color" content="#f9c74f">
 
   <link rel="stylesheet" href="style.css" />
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  
   <style>
     .filter-bar {
       margin-bottom: 20px;
@@ -88,8 +86,10 @@
       margin-bottom: 30px;
     }
   </style>
+  <link rel="stylesheet" href="/css/about-apiary.css">
+  <link rel="stylesheet" href="/css/site-apiary.css">
 </head>
-<body>
+<body class="apiary-page">
   <div id="header-placeholder"></div>
 
   <section class="products-container" itemscope itemtype="https://schema.org/ItemList">
@@ -108,7 +108,7 @@
 
     <div class="product-grid" id="productGrid">
       <a href="honey.html" class="card-link">
-        <div class="product-card" data-name="Мёд" data-category="Мёд" itemscope itemtype="https://schema.org/Product" data-aos="fade-up">
+        <div class="product-card" data-name="Мёд" data-category="Мёд" itemscope itemtype="https://schema.org/Product">
           <picture>
             <source srcset="images/products/honey.webp" type="image/webp">
             <img src="images/products/honey.webp" alt="Натуральный мёд из пасеки Ларионовых" itemprop="image">
@@ -119,51 +119,45 @@
         </div>
       </a>
 
-      <a href="#" class="card-link">
-        <div class="product-card" data-name="Продукты Пчеловодства" data-category="Пчеловодство" itemscope itemtype="https://schema.org/Product" data-aos="fade-up">
+      <a href="#site-contacts" class="card-link">
+        <div class="product-card" data-name="Продукты Пчеловодства" data-category="Пчеловодство" itemscope itemtype="https://schema.org/Product">
           <picture>
             <source srcset="images/products/beekeeping_products.webp" type="image/webp">
             <img src="images/products/beekeeping_products.webp" alt="Продукты пчеловодства: перга, прополис, забрус" itemprop="image">
           </picture>
           <h3 itemprop="name">Продукты Пчеловодства</h3>
           <meta itemprop="category" content="Пчеловодство" />
-          <span>Подробнее</span>
+          <span>Уточнить у пчеловода</span>
         </div>
       </a>
 
-      <a href="#" class="card-link">
-        <div class="product-card" data-name="Деревянная тара" data-category="Тара" itemscope itemtype="https://schema.org/Product" data-aos="fade-up">
+      <a href="#site-contacts" class="card-link">
+        <div class="product-card" data-name="Деревянная тара" data-category="Тара" itemscope itemtype="https://schema.org/Product">
           <picture>
             <source srcset="images/products/wooden_dishes.webp" type="image/webp">
             <img src="images/products/wooden_dishes.webp" alt="Деревянная тара для хранения мёда ручной работы" itemprop="image">
           </picture>
           <h3 itemprop="name">Деревянная тара для мёда</h3>
           <meta itemprop="category" content="Тара" />
-          <span>Подробнее</span>
+          <span>Уточнить у пчеловода</span>
         </div>
       </a>
 
-      <a href="#" class="card-link">
-        <div class="product-card" data-name="Подарочные наборы" data-category="Подарки" itemscope itemtype="https://schema.org/Product" data-aos="fade-up">
-          <picture>
-            <source srcset="images/products/gift_sets.webp" type="image/webp">
-            <img src="images/products/gift_sets.webp" alt="Подарочные наборы с мёдом и продуктами пчеловодства" itemprop="image">
-          </picture>
+      <a href="#site-contacts" class="card-link">
+        <div class="product-card" data-name="Подарочные наборы" data-category="Подарки" itemscope itemtype="https://schema.org/Product">
+          <span class="site-missing-image">Фотография пока не опубликована</span>
           <h3 itemprop="name">Подарочные наборы</h3>
           <meta itemprop="category" content="Подарки" />
-          <span>Подробнее</span>
+          <span>Уточнить у пчеловода</span>
         </div>
       </a>
 
-      <a href="#" class="card-link">
-        <div class="product-card" data-name="Тара для мёда" data-category="Тара" itemscope itemtype="https://schema.org/Product" data-aos="fade-up">
-          <picture>
-            <source srcset="images/products/honey_containers.webp" type="image/webp">
-            <img src="images/products/honey_containers.webp" alt="Пластиковая и стеклянная тара для мёда" itemprop="image">
-          </picture>
+      <a href="#site-contacts" class="card-link">
+        <div class="product-card" data-name="Тара для мёда" data-category="Тара" itemscope itemtype="https://schema.org/Product">
+          <span class="site-missing-image">Фотография пока не опубликована</span>
           <h3 itemprop="name">Тара для мёда</h3>
           <meta itemprop="category" content="Тара" />
-          <span>Подробнее</span>
+          <span>Уточнить у пчеловода</span>
         </div>
       </a>
     </div>
@@ -171,22 +165,10 @@
 
   <div id="footer-placeholder"></div>
 
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  
   <script type="module">
-    import { updateCartBadge } from '/js/cart-utils.js';
 
-    fetch('/components/header.html')
-      .then(res => res.text())
-      .then(data => {
-        document.getElementById('header-placeholder').innerHTML = data;
-        updateCartBadge();
-      });
 
-    fetch('/components/footer.html')
-      .then(res => res.text())
-      .then(data => document.getElementById('footer-placeholder').innerHTML = data);
-
-    AOS.init({ duration: 800 });
 
     const searchInput = document.getElementById('search');
     const filterSelect = document.getElementById('categoryFilter');
@@ -214,5 +196,6 @@
     searchInput.addEventListener('input', filterCards);
     filterSelect.addEventListener('change', filterCards);
   </script>
+<script type="module" src="/js/components-loader.js"></script>
 </body>
 </html>

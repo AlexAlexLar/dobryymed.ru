@@ -25,15 +25,13 @@
 
   <!-- Favicon -->
   <link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/icons/favicon-16x16.png">
   <link rel="manifest" href="/images/icons/site.webmanifest">
   <link rel="shortcut icon" href="/images/icons/favicon.ico">
   <meta name="msapplication-TileColor" content="#f9c74f">
   <meta name="theme-color" content="#f9c74f">
 
   <link rel="stylesheet" href="style.css" />
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  
   <style>
     .filter-bar {
       margin-bottom: 20px;
@@ -94,8 +92,10 @@
       margin-bottom: 30px;
     }
   </style>
+  <link rel="stylesheet" href="/css/about-apiary.css">
+  <link rel="stylesheet" href="/css/site-apiary.css">
 </head>
-<body>
+<body class="apiary-page">
   <div id="header-placeholder"></div>
 
   <section class="articles-container" itemscope itemtype="https://schema.org/ItemList">
@@ -113,7 +113,7 @@
 
     <div class="article-grid" id="articleGrid">
 
-      <a href="vse_dlya_meda.html" class="card-link" data-name="Всё о мёде" data-category="Польза" itemscope itemtype="https://schema.org/Article" data-aos="fade-up">
+      <a href="vse_dlya_meda.html" class="card-link" data-name="Всё о мёде" data-category="Польза" itemscope itemtype="https://schema.org/Article">
         <div class="article-card">
           <img src="images/articles/honey-cover.jpg" alt="Всё о мёде" itemprop="image">
           <h3 itemprop="headline">Всё о мёде</h3>
@@ -121,7 +121,7 @@
         </div>
       </a>
 
-      <a href="vse_o_pylce.html" class="card-link" data-name="Пыльца Пчелиная обножка" data-category="Польза" itemscope itemtype="https://schema.org/Article" data-aos="fade-up">
+      <a href="vse_o_pylce.html" class="card-link" data-name="Пыльца Пчелиная обножка" data-category="Польза" itemscope itemtype="https://schema.org/Article">
         <div class="article-card">
           <img src="images/articles/pollen-cover.jpg" alt="Пыльца Пчелиная обножка" itemprop="image">
           <h3 itemprop="headline">Пыльца Пчелиная обножка</h3>
@@ -129,35 +129,22 @@
         </div>
       </a>
 
-      <a href="#" class="card-link" data-name="Перга Пчелиный хлеб" data-category="Пчеловодство" itemscope itemtype="https://schema.org/Article" data-aos="fade-up">
+      <a aria-disabled="true" class="card-link" data-name="Перга Пчелиный хлеб" data-category="Пчеловодство" itemscope itemtype="https://schema.org/Article">
         <div class="article-card">
-          <img src="images/articles/perga-cover.jpg" alt="Перга Пчелиный хлеб" itemprop="image">
+          <span class="site-missing-image">Фотография пока не опубликована</span>
           <h3 itemprop="headline">Перга Пчелиный хлеб</h3>
           <p itemprop="description">Суперфуд от природы: свойства и применение перги.</p>
-        </div>
-      </a>
+        <span class="site-unavailable-label">Статья пока не опубликована</span></div></a>
 
     </div>
   </section>
 
   <div id="footer-placeholder"></div>
 
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  
   <script type="module">
-    import { updateCartBadge } from '/js/cart-utils.js';
 
-    fetch('/components/header.html')
-      .then(res => res.text())
-      .then(data => {
-        document.getElementById('header-placeholder').innerHTML = data;
-        updateCartBadge();
-      });
 
-    fetch('/components/footer.html')
-      .then(res => res.text())
-      .then(data => document.getElementById('footer-placeholder').innerHTML = data);
-
-    AOS.init({ duration: 800 });
 
     const searchInput = document.getElementById('search');
     const filterSelect = document.getElementById('categoryFilter');
@@ -181,5 +168,6 @@
     searchInput.addEventListener('input', filterCards);
     filterSelect.addEventListener('change', filterCards);
   </script>
+<script type="module" src="/js/components-loader.js"></script>
 </body>
 </html>

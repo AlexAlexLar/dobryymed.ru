@@ -1,30 +1,21 @@
 <header class="site-header">
-    <!-- Верхняя часть с логотипом и заголовком -->
-    <div class="header-top">
-      <img src="/images/logo.webp" alt="Добрый Мёд" class="logo">
-      <h1>Добрый Мёд – семейная пасека Ларионовых</h1>
-    </div>
-  
-    <!-- Меню и корзина -->
-    <div class="header-bottom">
-      <nav>
-        <ul class="main-nav">
-          <li><a href="/index.html" class="active">Главная</a></li>
-          <li><a href="/about.html">О нас</a></li>
-          <li><a href="/products.html">Продукция</a></li>
-          <li><a href="/gallery.html">Галерея</a></li>
-          <li><a href="/blog.html">Новости</a></li>
-          <li><a href="/articles.html">Статьи</a></li>
-          <li><a href="/recipes.html">Рецепты</a></li>
-          <li><a href="/contact.html">Контакты</a></li>
-          <li>
-            <a href="/cart.html" class="cart-link">
-              🛒 Корзина
-              <span id="cart-badge">0</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  
+  <div class="header-top">
+    <img src="/images/logo.webp" alt="Логотип семейной пасеки" class="logo" width="64">
+    <a href="/index.html" class="apiary-brand" aria-label="Пасека Ларионовых — Добрый мёд, главная">
+      <span class="apiary-brand-prefix">Пасека</span>
+      <img src="/images/about/larionovy-wordmark.webp" width="710" height="172" alt="Ларионовых">
+      <span class="apiary-brand-secondary">Добрый мёд</span>
+    </a>
+  </div>
+  <div class="header-bottom"><nav aria-label="Основное меню"><ul class="main-nav">
+    <li><a href="/index.html" data-section="home">Главная</a></li>
+    <li><a href="/about.html" data-section="about">О нас</a></li>
+    <li><a href="/products.html" data-section="catalog">Продукция</a></li>
+    <li><a href="/about.html#nature">Галерея</a></li>
+    <li><span class="site-nav-unavailable" aria-disabled="true" title="Раздел пока не опубликован">Новости</span></li>
+    <li><a href="/articles.html" data-section="articles">Статьи</a></li>
+    <li><span class="site-nav-unavailable" aria-disabled="true" title="Раздел пока не опубликован">Рецепты</span></li>
+    <li><a href="#site-contacts">Контакты</a></li>
+    <li><span class="cart-link site-nav-unavailable" aria-disabled="true" title="Страница корзины пока не опубликована">🛒 Корзина <span id="cart-badge">0</span></span></li>
+  </ul></nav></div>
+</header>

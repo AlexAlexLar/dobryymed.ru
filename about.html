@@ -25,8 +25,6 @@
 
   <!-- Favicon -->
   <link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/icons/favicon-16x16.png">
   <link rel="manifest" href="/images/icons/site.webmanifest">
   <link rel="shortcut icon" href="/images/icons/favicon.ico">
   <meta name="msapplication-TileColor" content="#f9c74f">
@@ -34,6 +32,7 @@
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="/css/about-apiary.css" />
+  <link rel="stylesheet" href="/css/site-apiary.css">
 </head>
 <body class="apiary-page">
 <div id="header-placeholder"></div>
@@ -77,26 +76,7 @@
 <p class="apiary-motto">Наша пасека — в гармонии с природой</p></main>
 <dialog id="apiary-lightbox" aria-label="Просмотр фотографий пасеки"><button type="button" class="apiary-close" aria-label="Закрыть">×</button><button type="button" class="apiary-prev" aria-label="Предыдущая фотография">‹</button><figure><img alt=""><figcaption aria-live="polite"></figcaption></figure><button type="button" class="apiary-next" aria-label="Следующая фотография">›</button></dialog>
 <div id="footer-placeholder"></div>
-<script type="module">
-import { updateCartBadge } from '/js/cart-utils.js';
-fetch('/components/header.html').then(res => res.text()).then(html => {
- const container = document.getElementById('header-placeholder');
- container.innerHTML = html;
- const heading = container.querySelector('.header-top h1');
- if (heading) {
-  const brand = document.createElement('a');
-  brand.href = '/index.html'; brand.className = 'apiary-brand';
-  brand.innerHTML = '<span class="apiary-brand-prefix">Пасека</span><img src="/images/about/larionovy-wordmark.webp" width="710" height="172" alt="Ларионовых"><span class="apiary-brand-secondary">Добрый мёд</span>';
-  heading.replaceWith(brand);
- }
- container.querySelectorAll('nav a').forEach(link => {
-  const active = link.pathname === '/about.html';
-  link.classList.toggle('active', active);
-  if(active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
- });
- updateCartBadge();
-});
-fetch('/components/footer.html').then(res => res.text()).then(html => { document.getElementById('footer-placeholder').innerHTML = html; });
-</script>
-<script src="/js/site.js"></script><script src="/js/about-apiary.js" defer></script>
+
+<script src="/js/about-apiary.js" defer></script>
+<script type="module" src="/js/components-loader.js"></script>
 </body></html>
