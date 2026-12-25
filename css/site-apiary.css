@@ -59,3 +59,9 @@
 .apiary-page .honey-catalog-group .honey-card:target{outline:2px solid var(--gold);outline-offset:2px}
 .apiary-page .honey-catalog-note{margin-top:26px;color:#6a604f}
 @media(hover:hover){.apiary-page .honey-catalog-nav a:hover{background:#f5ebd7}.apiary-page .honey-contact:hover{background:#405323}}
+
+/* Honey catalog: preserve the original square photographs and portrait product posters. */
+.apiary-page .honey-catalog-group .honey-photo-link,.apiary-page .honey-catalog-group .honey-photo-pending{display:block;width:100%;aspect-ratio:1;overflow:hidden;background:#f5ebd7}
+.apiary-page .honey-catalog-group .honey-photo-link img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;margin:0;border-radius:0}
+.apiary-page .honey-catalog-group .honey-photo-link:focus-visible{outline-offset:-4px}
+.apiary-page .honey-catalog-group .honey-photo-pending{display:grid;place-items:center;color:#796d5c;font-size:14px;text-align:center}
