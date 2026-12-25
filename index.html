@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Добрый Мёд – семейная пасека Ларионовых</title>
+    <title>Пасека Ларионовых «Добрый мёд» — натуральный мёд от пчеловода</title>
 
     <!-- SEO-оптимизированное описание -->
     <meta name="description" content="Добрый Мёд – 100% натуральный мёд от семейной пасеки Ларионовых. Экологически чистый продукт без добавок. Доставка по всей России.">
@@ -29,233 +29,80 @@
 
     <link rel="stylesheet" href="style.css">
 
-  <!-- Перенесённый стиль -->
-  <style>
-    .open-wrapper {
-      text-align: center;
-      margin-top: 40px;
-      font-size: 1.8rem;
-      font-weight: bold;
-      font-family: sans-serif;
-      position: relative;
-    }
-    .bee-with-tool {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-110%);
-      top: -50px;
-      font-size: 1.5em;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.1em;
-      opacity: 0;
-      animation: flyInToStart 1.4s ease-out forwards;
-      z-index: 2;
-    }
-    .carried-tool {
-      transform: scale(0.8);
-      margin-left: 0.1em;
-    }
-    .final-tool {
-      display: inline-block;
-      opacity: 0;
-      animation: appearFinalTool 0.3s ease-in 1.3s forwards;
-      font-size: 1.5em;
-      margin-right: 0.2em;
-    }
-    .open-text {
-      display: inline-block;
-    }
-    .open-sub {
-      margin-top: 10px;
-      font-size: 1rem;
-      font-weight: normal;
-    }
-  </style>
+  <link rel="stylesheet" href="/css/about-apiary.css">
+  <link rel="stylesheet" href="/css/home-apiary.css">
 </head>
-
-<body>
-    <!-- Header -->
-    <div id="header-placeholder"></div>
-
-    <!-- Контент -->
-  <main>  
-    <section class="banner">
-      <div class="banner-content">
-        <h2 class="animated fade-in-header">Добро пожаловать в Добрый Мёд!</h2>
-        <p class="animated fade-in-up" style="animation-delay: 0.3s;">Натуральный мёд с семейной пасеки Ларионовых.</p>
-        <a href="/products.html" class="btn animated fade-in-up" style="animation-delay: 0.6s;">Смотреть продукцию</a>
-      </div>
-    </section>
-
-       <!-- МЫ ОТКРЫЛИСЬ -->
-       <section class="main-content">
-      <div class="open-wrapper">
-       <span class="open-text">Мы открылись!</span>
-       <span class="open-subtext">Сайт ещё в процессе стройки — скоро появится каталог и интернет-магазин!</span>
+<body class="apiary-page homepage">
+<div id="header-placeholder"></div>
+<main class="apiary-main">
+  <section class="apiary-hero home-hero" aria-labelledby="home-title">
+    <div>
+      <p class="apiary-kicker">СЕМЕЙНАЯ ПАСЕКА <span></span></p>
+      <h1 id="home-title">Натуральный мёд с пасеки Ларионовых</h1>
+      <p class="apiary-lead">Добрый мёд — с любовью к пчёлам и уважением к семейным традициям.</p>
+      <p>Мёд и продукты пчеловодства напрямую от пчеловода. Северные и южные сорта мёда, собранные с заботой о природе.</p>
+      <div class="home-actions"><a class="apiary-cta" href="/products.html">Смотреть продукцию</a><a class="home-secondary" href="/about.html">О нашей пасеке</a></div>
+    </div>
+    <a class="apiary-photo" href="/products.html" aria-label="Смотреть продукцию нашей пасеки"><img src="/images/about/honey-jars-preview.webp" alt="Мёд нашей пасеки в баночках" fetchpriority="high" decoding="async"></a>
+  </section>
+  <div class="home-trust" aria-label="Наши принципы">
+    <div><strong>15+ лет</strong><span>Семейных традиций</span></div>
+    <div><strong>100%</strong><span>Натуральный мёд</span></div>
+    <div><strong>От пасеки</strong><span>Без посредников</span></div>
+    <div><strong>По России</strong><span>Доставка продукции</span></div>
   </div>
-</section>
-      
-  <section class="slogan-wrapper">
-    <p class="center-text">
-      <strong>Лучший натуральный мёд, собранный с любовью и заботой.</strong>
-    </p>
-  </section> 
-        <!-- Каталог товаров -->
-        <div class="product-wrapper">
-          <section class="products">
-            <div class="product-card">
-                <img src="images/product/product1.jpg" alt="Мёд Акациевый">
-                <p><strong>Мёд Акациевый</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product2.jpg" alt="Мёд Черноклёновый">
-                <p><strong>Мёд Черноклёновый</strong></p>
-               
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product3.jpg" alt="Мёд Майский Акация-Черноклён">
-                <p><strong>Мёд Акация-Черноклён</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product4.jpg" alt="Мёд Липовый">
-                <p><strong>Мёд Липовый</strong></p>
-                
-                <a href="/products/linden-honey.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product5.jpg" alt="Мёд Лесное разнотравье">
-                <p><strong>Мёд Лесное Разнотравье</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product6.jpg" alt="Мёд Гречишный">
-                <p><strong>Мёд Гречишный</strong></p>
-               
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product7.jpg" alt="Мёд Разнотравье Южное">
-                <p><strong>Мёд Разнотравье Южное</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product8.jpg" alt="Мёд Разнотравье Северное">
-                <p><strong>Мёд Разнотравье Северное</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product9.jpg" alt="Мёд Цветочный Южный">
-                <p><strong>Мёд Цветочный Южный</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Купить</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product10.jpg" alt="Мёд Боярышниковый">
-                <p><strong>Мёд Боярышниковый</strong></p>
-              
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product11.jpg" alt="Крем-мёд с прополисом">
-                <p><strong>Крем-мёд с прополисом</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>    
-            <div class="product-card">
-                <img src="images/product/product12.jpg" alt="Крем-мёд">
-                <p><strong>Крем-мёд</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product13.jpg" alt="Сотовый мёд Северное разнотравье">
-                <p><strong>Сотовый мёд Северное разнотравье</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product14.jpg" alt="Сотовый мёд Акациевый">
-                <p><strong>Сотовый мёд Акациевый</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product15.jpg" alt="Сотовый мёд Гречишный">
-                <p><strong>Сотовый мёд Гречишный</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product16.jpg" alt="Пыльца Пчельная обножка">
-                <p><strong>Пыльца Пчельная обножка</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product17.jpg" alt="Перга Пчелиный хлеб">
-                <p><strong>Перга Пчелиный хлеб</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product18.jpg" alt="Забрус">
-                <p><strong>Забрус</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>
-            <div class="product-card">
-                <img src="images/product/product19.jpg" alt="Пчелиный подмор">
-                <p><strong>Пчелиный подмор</strong></p>
-                
-                <a href="checkout.html" class="buy-button">Подробнее</a>
-            </div>   
-        </section>
-
-    </main>
-
-    <!-- Подвал -->
-    <div id="footer-placeholder"></div>
-
-    <!-- Подключение компонентов и обновление бейджа корзины -->
-    <script type="module">
-      import { updateCartBadge } from '/js/cart-utils.js';
-  
-      fetch('/components/header.html')
-        .then(res => res.text())
-        .then(html => {
-          document.getElementById('header-placeholder').innerHTML = html;
-          updateCartBadge();
-        });
-  
-      fetch('/components/footer.html')
-        .then(res => res.text())
-        .then(html => {
-          document.getElementById('footer-placeholder').innerHTML = html;
-        });
-    </script>
-  
-    <script>
-      window.addEventListener('load', function () {
-        const banner = document.querySelector('.banner');
-        const openBlock = document.querySelector('.main-content');
-        const slogan = document.querySelector('.slogan-wrapper');
-        const products = document.querySelector('.product-wrapper');
-  
-        setTimeout(() => banner.classList.add('banner-visible'), 800);
-        setTimeout(() => openBlock.classList.add('visible'), 1500);
-        setTimeout(() => slogan.classList.add('visible'), 2200);
-        setTimeout(() => products.classList.add('visible'), 2200);
-      });
-    </script>
-  </body>
-  </html>
-
+  <section class="apiary-section" id="catalog" aria-labelledby="catalog-title">
+    <div class="home-section-head"><div><h2 id="catalog-title">Продукция нашей пасеки</h2><p>Выберите то, что вам по душе.</p></div><a class="home-text-link" href="/products.html">Весь каталог &rarr;</a></div>
+    <div class="home-categories">
+      <a class="home-card" href="/honey.html"><img src="/images/products/honey.webp" alt="Натуральный мёд с пасеки Ларионовых" loading="lazy" decoding="async"><div class="home-card-content"><h3>Натуральный мёд</h3><p>Липовый, акациевый, гречишный и разнотравье.</p><span>Смотреть &rarr;</span></div></a>
+      <a class="home-card" href="/honey.html"><img src="/images/about/comb-sections-preview.webp" alt="Сотовый мёд на пасеке" loading="lazy" decoding="async"><div class="home-card-content"><h3>Сотовый мёд</h3><p>Мёд в натуральных пчелиных сотах.</p><span>Смотреть &rarr;</span></div></a>
+      <a class="home-card" href="/products.html"><img src="/images/products/beekeeping_products.webp" alt="Продукты пчеловодства" loading="lazy" decoding="async"><div class="home-card-content"><h3>Продукты пчеловодства</h3><p>Пыльца, перга, забрус и другие продукты пасеки.</p><span>Смотреть &rarr;</span></div></a>
+      <a class="home-card" href="/products.html"><img src="/images/products/wooden_dishes.webp" alt="Деревянная тара для мёда" loading="lazy" decoding="async"><div class="home-card-content"><h3>Деревянная тара</h3><p>Липовые бочонки и тара для мёда.</p><span>Смотреть &rarr;</span></div></a>
+    </div>
+    <details class="home-catalog-list"><summary>Посмотреть ассортимент мёда и продуктов пчеловодства</summary><div class="home-catalog-groups">
+      <div><h3>Сорта мёда</h3><ul><li><a href="/honey.html">Мёд Акациевый</a></li><li><a href="/honey.html">Мёд Черноклёновый</a></li><li><a href="/honey.html">Мёд Акация-Черноклён</a></li><li><a href="/honey.html">Мёд Липовый</a></li><li><a href="/honey.html">Мёд Лесное Разнотравье</a></li><li><a href="/honey.html">Мёд Гречишный</a></li><li><a href="/honey.html">Мёд Разнотравье Южное</a></li><li><a href="/honey.html">Мёд Разнотравье Северное</a></li><li><a href="/honey.html">Мёд Цветочный Южный</a></li><li><a href="/honey.html">Мёд Боярышниковый</a></li></ul></div>
+      <div><h3>Крем-мёд и сотовый мёд</h3><ul><li><a href="/honey.html">Крем-мёд с прополисом</a></li><li><a href="/honey.html">Крем-мёд</a></li><li><a href="/honey.html">Сотовый мёд Северное разнотравье</a></li><li><a href="/honey.html">Сотовый мёд Акациевый</a></li><li><a href="/honey.html">Сотовый мёд Гречишный</a></li></ul></div>
+      <div><h3>Продукты пчеловодства</h3><ul><li><a href="/products.html">Пыльца Пчельная обножка</a></li><li><a href="/products.html">Перга Пчелиный хлеб</a></li><li><a href="/products.html">Забрус</a></li><li><a href="/products.html">Пчелиный подмор</a></li></ul></div>
+    </div></details>
+  </section>
+  <section class="apiary-section apiary-hero home-story" aria-labelledby="story-title">
+    <a class="apiary-photo" href="/about.html"><img src="/images/about/family-preview.webp" alt="Семья Ларионовых на пасеке с медовыми рамками" width="900" height="900" loading="lazy" decoding="async"><span class="apiary-caption">Семейная пасека Ларионовых</span></a>
+    <div><p class="apiary-kicker">НАША ИСТОРИЯ <span></span></p><h2 id="story-title">Семейное дело, которое мы любим</h2><p>Уже более 15 лет мы сохраняем традиции пчеловодства, заботимся о пчёлах и собираем натуральный мёд.</p><p>Познакомьтесь с нашей семьёй, увидьте пасеку и узнайте, как мы работаем.</p><a class="apiary-cta" href="/about.html">Познакомиться с нами</a></div>
+  </section>
+  <section class="apiary-section" aria-labelledby="nature-title">
+    <div class="home-section-head"><div><h2 id="nature-title">Жизнь нашей пасеки</h2><p>Настоящие кадры из жизни пчеловодов.</p></div><a class="home-text-link" href="/about.html#nature">Все фотографии &rarr;</a></div>
+    <div class="apiary-gallery apiary-nature">
+      <a class="apiary-photo wide" href="/about.html#nature"><img src="/images/about/birches-preview.webp" alt="Ульи среди берёз" loading="lazy" decoding="async"><span class="apiary-caption">Природа вокруг пасеки</span></a>
+      <a class="apiary-photo wide" href="/about.html#work"><img src="/images/about/bees-hand-preview.webp" alt="Пчёлы на ладони пчеловода" loading="lazy" decoding="async"><span class="apiary-caption">Как мы работаем</span></a>
+    </div>
+  </section>
+  <section class="apiary-section home-bottom" aria-label="Полезная информация">
+    <div class="home-note"><h2>О мёде и пчеловодстве</h2><p>Узнайте больше о натуральном мёде и продуктах пчеловодства.</p><a class="home-text-link" href="/articles.html">Читать статьи &rarr;</a></div>
+    <div class="home-note"><h2>Выберите свой мёд</h2><p>Знакомьтесь с сортами и продукцией нашей семейной пасеки.</p><a class="home-text-link" href="/honey.html">Сорта мёда &rarr;</a></div>
+  </section>
+  <p class="apiary-motto">Наша пасека — в гармонии с природой</p>
+</main>
+<div id="footer-placeholder"></div>
+<script type="module">
+import { updateCartBadge } from '/js/cart-utils.js';
+fetch('/components/header.html').then(res => res.text()).then(html => {
+ const container = document.getElementById('header-placeholder');
+ container.innerHTML = html;
+ const heading = container.querySelector('.header-top h1');
+ if (heading) {
+  const brand = document.createElement('a');
+  brand.href = '/index.html'; brand.className = 'apiary-brand';
+  brand.innerHTML = '<span class="apiary-brand-prefix">Пасека</span><img src="/images/about/larionovy-wordmark.webp" width="710" height="172" alt="Ларионовых"><span class="apiary-brand-secondary">Добрый мёд</span>';
+  heading.replaceWith(brand);
+ }
+ container.querySelectorAll('nav a').forEach(link => {
+  const active = link.pathname === '/index.html' || link.pathname === '/';
+  link.classList.toggle('active', active);
+  if(active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
+ });
+ updateCartBadge();
+});
+fetch('/components/footer.html').then(res => res.text()).then(html => { document.getElementById('footer-placeholder').innerHTML = html; });
+</script>
+</body>
+</html>
