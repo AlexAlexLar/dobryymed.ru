@@ -46,3 +46,16 @@
 @media(max-width:720px){.apiary-page #header-placeholder .site-nav-unavailable{font-size:12px;padding:8px}.apiary-page .site-footer-inner{grid-template-columns:1fr;gap:16px}.apiary-page .article-container{width:calc(100% - 24px)}.apiary-page .filter-bar select{flex:1 1 180px}.apiary-page .product-grid,.apiary-page .article-grid,.apiary-page .honey-grid{gap:10px}.apiary-page .product-grid .product-card,.apiary-page .article-grid .article-card,.apiary-page .honey-card-content{padding:12px}}
 @media(max-width:400px){.apiary-page .article-grid,.apiary-page .product-grid,.apiary-page .honey-grid{grid-template-columns:1fr}.apiary-page .site-footer-links{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.apiary-page .card-link,.apiary-page .honey-card{transition:none}}
+
+/* Honey catalog: compact text-first cards until verified product photos are supplied. */
+.apiary-page .honey-catalog-page h1{margin-bottom:14px}
+.apiary-page .honey-catalog-intro{max-width:760px;color:#6a604f}
+.apiary-page .honey-catalog-nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 28px}
+.apiary-page .honey-catalog-nav a{display:inline-flex;align-items:center;padding:10px 16px;min-height:44px;border:1px solid var(--green);border-radius:10px;color:var(--green);background:#fffdfa;font-weight:700;text-decoration:none}
+.apiary-page .honey-catalog-group{margin-top:32px;scroll-margin-top:20px}
+.apiary-page .honey-catalog-group .honey-card{scroll-margin-top:20px}
+.apiary-page .honey-catalog-group .honey-card-content{gap:12px;min-height:132px}
+.apiary-page .honey-catalog-group .honey-contact{align-self:flex-start;margin-top:auto;padding:10px 14px;background:var(--green);color:#fff;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;line-height:1.4}
+.apiary-page .honey-catalog-group .honey-card:target{outline:2px solid var(--gold);outline-offset:2px}
+.apiary-page .honey-catalog-note{margin-top:26px;color:#6a604f}
+@media(hover:hover){.apiary-page .honey-catalog-nav a:hover{background:#f5ebd7}.apiary-page .honey-contact:hover{background:#405323}}
