@@ -56,3 +56,29 @@
 #apiary-lightbox .apiary-close{top:4px;right:8px}#apiary-lightbox .apiary-prev{top:50%;left:4px;transform:translateY(-50%)}#apiary-lightbox .apiary-next{top:50%;right:4px;transform:translateY(-50%)}
 @media(max-width:720px){.apiary-hero{grid-template-columns:1fr;gap:18px}.apiary-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.apiary-photo.wide,.apiary-nature .tall{grid-column:span 2}.apiary-photo{border-radius:10px}.apiary-caption{font-size:12px;padding:20px 8px 8px}.apiary-values{gap:6px}.apiary-values a{font-size:12px}.apiary-benefits ul{grid-template-columns:1fr}.apiary-page #header-placeholder nav ul li a{font-size:12px;padding:8px}.apiary-page #header-placeholder .header-top>.logo{width:52px}#apiary-lightbox{padding:48px 5px 70px}#apiary-lightbox img{max-height:72dvh}#apiary-lightbox .apiary-prev,#apiary-lightbox .apiary-next{top:auto;bottom:10px;transform:none}#apiary-lightbox .apiary-prev{left:calc(50% - 52px)}#apiary-lightbox .apiary-next{right:calc(50% - 52px)}}
 @media(prefers-reduced-motion:reduce){.apiary-photo img{transition:none}}
+
+/* About page: story, geography and buyer trust. */
+.apiary-about .about-hero-link{margin-top:2px}
+.apiary-about .about-trust{background:#f5ebd7;border:1px solid #e6d5b7;padding:clamp(18px,3vw,34px);border-radius:18px}
+.apiary-about .about-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0 12px}
+.apiary-about .about-stats>div{min-width:0;background:#fffaf0;border-radius:12px;padding:18px 10px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.apiary-about .about-stats strong{font:700 clamp(23px,3vw,36px)/1.1 Georgia,serif;color:var(--green);font-variant-numeric:tabular-nums}
+.apiary-about .about-stats>div>span{font-size:14px;line-height:1.45}
+.apiary-about .about-star{color:#ae7728;font-size:.7em}
+.apiary-about .about-trust-note{font-size:13px;line-height:1.5;color:#6a604f;margin:12px 0 18px}
+.apiary-about .about-avito-panel{display:flex;align-items:center;justify-content:space-between;gap:22px;border-top:1px solid #e6d5b7;padding-top:22px}
+.apiary-about h3{font:700 clamp(21px,2.4vw,27px)/1.25 Georgia,serif;color:var(--brown);margin:0 0 10px}
+.apiary-about .about-avito-panel p,.apiary-about .about-info-card p:last-child{margin-bottom:0}
+.apiary-about .about-avito-link{flex:0 1 290px;min-width:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border:1px solid #d9c8ab;background:#fff;border-radius:12px;text-decoration:none;color:var(--brown)}
+.apiary-about .about-avito-brand{display:flex;align-items:center;gap:9px;color:#171717;font:700 28px/1 Arial,sans-serif}
+.apiary-about .about-avito-action{font-size:15px;font-weight:700;color:var(--green);text-align:center}
+.apiary-about .about-locations,.apiary-about .about-connection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.apiary-about .about-assortment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.apiary-about .about-info-card{background:#fffdfa;border:1px solid #e8dac2;padding:clamp(16px,2.5vw,24px);border-radius:14px;min-width:0}
+.apiary-about .about-locations,.apiary-about .about-assortment{align-items:stretch}
+.apiary-about .about-place{font-size:14px;color:var(--green);font-weight:700}
+.apiary-about .about-profile-text{color:var(--green);font-weight:700;display:inline-block;margin-top:14px;text-underline-offset:3px}
+.apiary-about .about-avito-link:focus-visible,.apiary-about .about-profile-text:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(hover:hover){.apiary-about .about-avito-link:hover{border-color:var(--green);box-shadow:0 4px 16px #51301c12}}
+@media(max-width:900px){.apiary-about .about-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.apiary-about .about-locations,.apiary-about .about-connection,.apiary-about .about-assortment{grid-template-columns:1fr}.apiary-about .about-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.apiary-about .about-stats>div:last-child{grid-column:1/-1}.apiary-about .about-avito-panel{flex-direction:column;align-items:stretch;gap:14px}.apiary-about .about-avito-link{flex:auto;min-width:0}.apiary-about .about-stats>div{padding:14px 8px}}
