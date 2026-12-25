@@ -25,15 +25,13 @@
 
   <!-- Favicon -->
   <link rel="apple-touch-icon" sizes="180x180" href="/images/icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/icons/favicon-16x16.png">
   <link rel="manifest" href="/images/icons/site.webmanifest">
   <link rel="shortcut icon" href="/images/icons/favicon.ico">
   <meta name="msapplication-TileColor" content="#f9c74f">
   <meta name="theme-color" content="#f9c74f">
 
   <link rel="stylesheet" href="style.css" />
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  
   <style>
     .articles-container {
       width: 90%;
@@ -81,8 +79,10 @@
       margin: 10px 0;
     }
   </style>
+  <link rel="stylesheet" href="/css/about-apiary.css">
+  <link rel="stylesheet" href="/css/site-apiary.css">
 </head>
-<body>
+<body class="apiary-page">
 
   <div id="header-placeholder"></div>
 
@@ -101,49 +101,32 @@
 
 <div class="article-grid" id="articleGrid">
 
-  <a href="#" class="card-link" data-name="Как выбрать натуральный мёд?" data-category="Советы" itemscope itemtype="https://schema.org/Article" data-aos="fade-up">
+  <a aria-disabled="true" class="card-link" data-name="Как выбрать натуральный мёд?" data-category="Советы" itemscope itemtype="https://schema.org/Article">
     <div class="article-card">
       <h3 itemprop="headline">Как выбрать натуральный мёд?</h3>
       <p itemprop="description">Не весь мёд на рынке одинаково полезен. Советы, как определить качество продукта.</p>
-    </div>
-  </a>
+    <span class="site-unavailable-label">Статья пока не опубликована</span></div></a>
 
-  <a href="#" class="card-link" data-name="Как хранить мёд правильно?" data-category="Советы" itemscope itemtype="https://schema.org/Article" data-aos="fade-up">
+  <a aria-disabled="true" class="card-link" data-name="Как хранить мёд правильно?" data-category="Советы" itemscope itemtype="https://schema.org/Article">
     <div class="article-card">
       <h3 itemprop="headline">Как хранить мёд правильно?</h3>
       <p itemprop="description">Температурный режим, тара, срок хранения — как сохранить полезные свойства мёда.</p>
-    </div>
-  </a>
+    <span class="site-unavailable-label">Статья пока не опубликована</span></div></a>
 
-  <a href="#" class="card-link" data-name="Пчёлы и экология" data-category="Экология" itemscope itemtype="https://schema.org/Article" data-aos="fade-up">
+  <a aria-disabled="true" class="card-link" data-name="Пчёлы и экология" data-category="Экология" itemscope itemtype="https://schema.org/Article">
     <div class="article-card">
       <h3 itemprop="headline">Пчёлы и экология: важность опылителей</h3>
       <p itemprop="description">Как пчёлы влияют на природу и почему их сохранение критично для экосистемы.</p>
-    </div>
-  </a>
+    <span class="site-unavailable-label">Статья пока не опубликована</span></div></a>
 
 </div>
   </section>
 
   <div id="footer-placeholder"></div>
 
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script type="module">
-    import { updateCartBadge } from '/js/cart-utils.js';
+  
+  
 
-    fetch('/components/header.html')
-      .then(res => res.text())
-      .then(data => {
-        document.getElementById('header-placeholder').innerHTML = data;
-        updateCartBadge();
-      });
-
-    fetch('/components/footer.html')
-      .then(res => res.text())
-      .then(data => document.getElementById('footer-placeholder').innerHTML = data);
-
-    AOS.init({ duration: 800 });
-  </script>
-
+<script type="module" src="/js/components-loader.js"></script>
 </body>
 </html>

@@ -31,6 +31,7 @@
 
   <link rel="stylesheet" href="/css/about-apiary.css">
   <link rel="stylesheet" href="/css/home-apiary.css">
+  <link rel="stylesheet" href="/css/site-apiary.css">
 </head>
 <body class="apiary-page homepage">
 <div id="header-placeholder"></div>
@@ -83,26 +84,7 @@
   <p class="apiary-motto">Наша пасека — в гармонии с природой</p>
 </main>
 <div id="footer-placeholder"></div>
-<script type="module">
-import { updateCartBadge } from '/js/cart-utils.js';
-fetch('/components/header.html').then(res => res.text()).then(html => {
- const container = document.getElementById('header-placeholder');
- container.innerHTML = html;
- const heading = container.querySelector('.header-top h1');
- if (heading) {
-  const brand = document.createElement('a');
-  brand.href = '/index.html'; brand.className = 'apiary-brand';
-  brand.innerHTML = '<span class="apiary-brand-prefix">Пасека</span><img src="/images/about/larionovy-wordmark.webp" width="710" height="172" alt="Ларионовых"><span class="apiary-brand-secondary">Добрый мёд</span>';
-  heading.replaceWith(brand);
- }
- container.querySelectorAll('nav a').forEach(link => {
-  const active = link.pathname === '/index.html' || link.pathname === '/';
-  link.classList.toggle('active', active);
-  if(active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
- });
- updateCartBadge();
-});
-fetch('/components/footer.html').then(res => res.text()).then(html => { document.getElementById('footer-placeholder').innerHTML = html; });
-</script>
+
+<script type="module" src="/js/components-loader.js"></script>
 </body>
 </html>

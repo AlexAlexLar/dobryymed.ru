@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://добрыймёд.com/images/articles/pylca/pollen1.jpg" />
 
   <link rel="stylesheet" href="/style.css" />
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  
   <style>
     .article-container {
       width: 90%;
@@ -55,12 +55,14 @@
       max-width: 400px;
     }
   </style>
+  <link rel="stylesheet" href="/css/about-apiary.css">
+  <link rel="stylesheet" href="/css/site-apiary.css">
 </head>
-<body itemscope itemtype="https://schema.org/Article">
+<body class="apiary-page" itemscope itemtype="https://schema.org/Article">
 
   <div id="header-placeholder"></div>
 
-  <section class="article-container" data-aos="fade-up">
+  <section class="article-container">
     <h1 itemprop="headline">Пчелиная пыльца: что это и как она укрепляет здоровье?</h1>
 
     <meta itemprop="author" content="Семейная пасека Добрый Мёд" />
@@ -130,23 +132,8 @@
   <div id="article-footer-placeholder"></div>
   <div id="footer-placeholder"></div>
 
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script type="module">
-    import { updateCartBadge } from '/js/cart-utils.js';
-
-    fetch('/components/header.html')
-      .then(res => res.text())
-      .then(data => {
-        document.getElementById('header-placeholder').innerHTML = data;
-        updateCartBadge();
-      });
-
-    fetch('/components/footer.html')
-      .then(res => res.text())
-      .then(data => document.getElementById('footer-placeholder').innerHTML = data);
-
-    AOS.init({ duration: 800 });
-  </script>
+  
+  
 
   <script>
     fetch('/components/article-footer.html')
@@ -179,5 +166,6 @@
         document.getElementById('telegram-comments-container')?.appendChild(script);
       });
   </script>
+<script type="module" src="/js/components-loader.js"></script>
 </body>
 </html>
