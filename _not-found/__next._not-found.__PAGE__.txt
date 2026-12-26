@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/10ee4825fe70288c.js"],""]
+3:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"oZCUU1qPUrRR-OqVyF2ei","rsc":["$","$1","c",{"children":[["$","main",null,{"className":"wrap catalog-intro block-space","id":"content","children":[["$","div",null,{"className":"kicker mb-4","children":"Ошибка 404"}],["$","h1",null,{"children":"Страница не найдена"}],["$","p",null,{"children":"Возможно, адрес изменился. Все сорта мёда, продукты пчеловодства и деревянную тару можно найти в каталоге."}],["$","div",null,{"className":"actions","children":[["$","$L2",null,{"className":"honey-btn","href":"/catalog","children":"В каталог →"}],["$","$L2",null,{"className":"soft-link","href":"/","children":"На главную"}]]}]]}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null

@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/10ee4825fe70288c.js"],""]
+3:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"oZCUU1qPUrRR-OqVyF2ei","rsc":["$","$1","c",{"children":[["$","main",null,{"id":"content","className":"wrap catalog-intro block-space","children":[["$","h1",null,{"children":"Как заказать"}],["$","p",null,{"children":"В карточке товара выберите фасовку и количество. Нажмите кнопку Telegram или WhatsApp и отправьте подготовленное сообщение. Мы уточним наличие, оплату и доставку."}],["$","div",null,{"className":"actions","children":[["$","$L2",null,{"href":"/catalog","className":"honey-btn","children":"Выбрать товары →"}],["$","$L2",null,{"href":"/contacts","className":"soft-link","children":"Контакты →"}]]}]]}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null

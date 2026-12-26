@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/10ee4825fe70288c.js"],""]
+3:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"oZCUU1qPUrRR-OqVyF2ei","rsc":["$","$1","c",{"children":[["$","main",null,{"className":"wrap catalog-intro block-space","id":"content","children":[["$","h1",null,{"children":"Наборы с мёдом"}],["$","p",null,{"children":"Уточните у пчеловода, какие варианты можно подобрать и сколько они будут стоить."}],["$","div",null,{"className":"actions","children":[["$","$L2",null,{"className":"honey-btn","href":"/contacts","children":"Связаться с нами →"}],["$","$L2",null,{"className":"soft-link","href":"/catalog","children":"Перейти в каталог →"}]]}]]}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null
