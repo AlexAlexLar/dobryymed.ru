@@ -3,7 +3,7 @@
 if(window.dmShopInstalled)return;window.dmShopInstalled=true;
 const pics={"drone-homogenate": "/images/thumb/bee-products/drone-homogenate-1.webp", "propolis": "/images/thumb/bee-products/propolis-1.webp", "zabrus": "/images/thumb/bee-products/zabrus-1.webp", "perga": "/images/thumb/bee-products/perga-1.webp", "propolis-extract": "/images/thumb/bee-products/propolis-extract-1.webp", "royal-jelly": "/images/thumb/bee-products/royal-jelly-1.webp", "pollen": "/images/thumb/bee-products/pollen-1.webp", "cream-northern": "/images/thumb/bee-products/cream-northern-1.webp", "honey-perga-paste": "/images/thumb/bee-products/honey-perga-paste-1.webp", "wax-moth-extract": "/images/thumb/bee-products/wax-moth-extract-1.webp", "cream-propolis": "/images/thumb/bee-products/cream-propolis-1.webp", "acacia-light-gold": "/images/thumb/honey/catalog/acacia-light-gold.webp", "linden-bashkir": "/images/thumb/honey/catalog/linden-bashkir.webp", "buckwheat": "/images/thumb/honey/catalog/buckwheat.webp", "sainfoin": "/images/thumb/honey/catalog/sainfoin.webp", "maple-honey": "/images/thumb/honey/catalog/maple-honey.webp", "buckwheat-mixed": "/images/thumb/honey/catalog/buckwheat-mixed.webp", "northern-forest-dark": "/images/thumb/honey/catalog/northern-forest-dark.webp", "flower-mixed": "/images/thumb/honey/catalog/flower-mixed.webp", "acacia-snow-white": "/images/thumb/honey/catalog/acacia-snow-white.webp", "may-honey": "/images/thumb/honey/catalog/may-honey.webp", "northern-light": "/images/thumb/honey/catalog/northern-light.webp", "maple-hawthorn": "/images/thumb/honey/catalog/maple-hawthorn.webp", "linden-shipov-les": "/images/thumb/honey/catalog/linden-shipov-les.webp", "goldenrod": "/images/thumb/honey/catalog/goldenrod.webp", "barrel-1": "/images/barrels/0d59e87016e5aaf615a1.webp", "barrel-2": "/images/barrels/d7d847baf9ef6eb3b62b.webp", "barrel-3": "/images/barrels/fc80e1ed706ab3c8ccb9.webp", "barrel-4": "/images/barrels/7ed9ae8d6edf04afbe05.webp", "barrel-5": "/images/barrels/7819f8911e165a8982ed.webp", "barrel-6": "/images/barrels/f9516a21fe7801992fbe.webp", "barrel-7": "/images/barrels/68d33937ea6f45d02e8f.webp", "barrel-9": "/images/barrels/c05c2d8c6221a50586c6.webp", "barrel-10": "/images/barrels/74b3afbce128e121e0b6.webp", "barrel-11": "/images/barrels/0f4787551b49b1f4d15b.webp", "barrel-12": "/images/barrels/ef06654616b14b74fc95.webp", "barrel-13": "/images/barrels/0725304e71dddf5e60a6.webp", "barrel-14": "/images/barrels/78690751e0a8a9ea5570.webp", "barrel-15": "/images/barrels/d273ff99b7440d989036.webp", "barrel-16": "/images/barrels/1309306359618c9e9b1d.webp", "barrel-17": "/images/barrels/455e9b078fb29b8cab38.webp", "barrel-18": "/images/barrels/ec82620ed8a1b71dcf28.webp", "barrel-19": "/images/barrels/396066027e864bcfa0d5.webp", "barrel-20": "/images/barrels/88b118676322aefd5a8f.webp", "barrel-22": "/images/barrels/d82362c3668319d21778.webp", "barrel-23": "/images/barrels/2524ceab03d4cc31eb2f.webp", "barrel-28": "/images/barrels/0aa4ff64ed5c4b82423a.webp", "barrel-29": "/images/barrels/0161f43991cdb6d070d3.webp", "barrel-31": "/images/barrels/afb7c29a421b817da458.webp", "barrel-32": "/images/barrels/c18feddf2175d8ea25b5.webp"};
 const BOOK='dobryymed:cart:1';
-let items=[],index=new Map(),cash=[],ready=false,busy=false,cacheOK=true,requestTick=null;
+let items=[],index=new Map(),cash=[],ready=false,busy=false,cacheOK=true;
 const el=(tag,c,t)=>{const a=document.createElement(tag);if(c)a.className=c;if(t!=null)a.textContent=t;return a};
 const node=(tag,c,...args)=>{const a=el(tag,c);a.append(...args);return a};
 const href=(t,url,c='dm-btn')=>{let a=el('a',c,t);a.href=url;return a};
@@ -34,10 +34,15 @@ function save(){try{localStorage.setItem(BOOK,JSON.stringify(cash));}catch{cache
 function badge(){
  let btn=document.querySelector('.dm-bag');if(!btn){btn=href('','/cart/','dm-bag');const head=document.querySelector('header.mast'); if(head)head.after(btn);else document.body.prepend(btn)}
  const count=cash.reduce((n,x)=>n+x.qty,0);
- btn.textContent='Корзина'+(count?' · '+count:'');btn.style.display=onCart()?'none':'flex';
+ btn.textContent='Корзина'+(count?' · '+count:'');btn.href=onCart()?'#dm-order':'/cart/';btn.style.display=onCart()&&!count?'none':'flex';
+ for(const b of document.querySelectorAll('button[data-dm-key]')){
+  const q=cash.find(x=>x.key===b.dataset.dmKey)?.qty;
+  b.textContent=q?'Добавлено · '+q:'В корзину'
+ }
 }
 function picture(r){
  function blank(){const box=el('div','dm-art');box.innerHTML='<svg width="84" height="84" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M42 8 71 25v34L42 76 13 59V25Z"/><ellipse cx="42" cy="45" rx="8" ry="15"/><path d="M35 41h14m-14 8h14m-13-9C19 11 13 55 34 46m14-6c17-29 23 15 2 6M39 31l-4-7m10 7 4-7"/></svg>';return box}
+ if(!r.photo&&/^Перга (450|0,6)/.test(r.title))r={...r,photo:'perga'};
  if(!Object.hasOwn(pics,r.photo)){const box=blank();box.dataset.kind=r.group||'';return box}
  const a=el('img');a.src=pics[r.photo];a.alt='';a.loading='lazy';a.onerror=()=>a.replaceWith(blank());return a
 }
@@ -46,12 +51,16 @@ function choice(r,q){
  return {key:r.key,title:r.title,pack:r.pack,year:r.year,qty:q,price:r.price,state:r.state,photo:r.photo}
 }
 function same(r,l){return r&&r.buy&&r.year===l.year&&r.pack===l.pack&&r.title===l.title&&r.price===l.price&&r.state===l.state}
-function plus(r,b){
+function plus(r){
  if(!cacheOK||busy){location.assign('/cart/');return}
  let t=cash.find(q=>q.key===r.key);
  if(t&&!same(r,t)){location.assign('/cart/');return}
  if(t){if(t.qty>=999)return;t.qty++}else if(cash.length<50)cash.push(choice(r,1));else{location.assign('/cart/');return}
- save();b.textContent='Добавлено · '+cash.find(x=>x.key===r.key).qty
+ save();
+ if(onCart()){
+  const basket=document.getElementById('dm-order');
+  if(basket)renderCart(basket)
+ }
 }
 function list(host,src){
  if(!src.length){host.append(note('Для этого раздела пока нет предложений.'),href('Весь ассортимент','/cart/#shop'));return}
@@ -78,7 +87,8 @@ function list(host,src){
    function choose(){
     let r=g[Number(sel.value)];selected.textContent=variant(r).split(' · ').slice(0,-1).join(' · ');
     line.replaceChildren(el('b','',outdated?'Цена по запросу':rub(r.price)),tag(r));
-    const add=button('В корзину',()=>plus(r,add),'dm-buy');
+    const amount=cash.find(x=>x.key===r.key)?.qty;
+    const add=button(amount?'Добавлено · '+amount:'В корзину',()=>plus(r),'dm-buy');add.dataset.dmKey=r.key;
     action.replaceChildren(r.buy?add:href('Спросить на пасеке','/contacts/'))
    }
    info.append(el('div','dm-caption',one.group),el('h3','',g.length>1?heading(one):one.title));
@@ -131,7 +141,7 @@ function hydrate(){
  if(onCart()){
   document.documentElement.dataset.dmCart='';
   const old=document.querySelector('main#content');if(!old||document.querySelector('[data-dm-main]'))return;
-  const root=el('main','dm-root');root.dataset.dmMain='1';const area=el('div','dm-page'),cart=el('section'),shop=el('section');shop.id='shop';
+  const root=el('main','dm-root');root.dataset.dmMain='1';const area=el('div','dm-page'),cart=el('section'),shop=el('section');shop.id='shop';cart.id='dm-order';cart.style.scrollMarginTop='80px';
   shop.append(el('h2','','Весь ассортимент'));
   area.append(cart,shop);root.append(area);old.after(root);renderCart(cart);if(ready)list(shop,items);else shop.append(warning('Каталог временно недоступен. Вы можете оформить заказ по телефону.'),href('Позвонить','tel:+79210935990'));
   if(location.hash==='#shop')shop.scrollIntoView();
@@ -222,6 +232,7 @@ async function start(){
  window.addEventListener('pageshow',e=>{if(e.persisted&&!busy)location.reload()});
  window.addEventListener('storage',e=>{if(e.key===BOOK){load();badge();if(onCart())location.reload()}});
  const v=await next;if(v)await refresh(v);
+ setInterval(()=>{if(!document.hidden)refresh().catch(()=>{})},30*60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-Date.parse(stamp.replace(' ','T')+'+03:00')>1800000)refresh().catch(()=>{})});
 }
 start().catch(()=>{if(!ready){document.documentElement.dataset.dm='1';hydrate()}})
