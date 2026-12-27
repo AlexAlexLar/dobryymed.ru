@@ -15,7 +15,7 @@ const weightOf=r=>r.title.match(/\d+(?:[.,]\d+)?\s*кг/u)?.[0]||'';
 const detail=r=>[r.pack,r.year&&('Урожай '+r.year)].filter(Boolean).join(' · ');
 function heading(r){
  if(r.group==='Мёд'&&r.photo)return honeyNames[r.photo]||r.title;
- if(r.photo?.startsWith('barrel-'))return r.title.replace(/\s+на\s+\d.*$/i,'');
+ if(r.photo?.startsWith('barrel-'))return r.title.replace(/\s+на\s+\d.*$/i,'')+(r.pack&&/Крышка/i.test(r.pack)?' · '+r.pack.toLowerCase():'');
  return r.title
 }
 const honeyNames={"acacia-snow-white": "Акациевый мёд — кипенно-белый", "acacia-light-gold": "Акациевый мёд — светло-золотой", "may-honey": "Майский (акация, черноклён, сады)", "maple-honey": "Черноклёновый мёд", "maple-hawthorn": "Майский Черноклён-Боярышник 2025", "sainfoin": "Эспарцетовый мёд", "linden-shipov-les": "Липовый мёд «Шипов лес»", "linden-bashkir": "Липовый мёд «Башкирский»", "northern-light": "Северное разнотравье — светлый", "northern-forest-dark": "Северное разнотравье — лесной тёмный", "buckwheat": "Гречишный мёд", "buckwheat-mixed": "Гречишное разнотравье", "goldenrod": "Золотарниковый мёд", "flower-mixed": "Разнотравье цветочное", "cream-northern": "Крем-мёд (северный)", "cream-propolis-1": "Крем-мёд с прополисом 1%", "cream-propolis-2": "Крем-мёд с прополисом 2%", "cream-propolis-5": "Крем-мёд с прополисом 5%"};
@@ -41,7 +41,16 @@ function badge(){
  }
 }
 function picture(r){
- function blank(){const box=el('div','dm-art');box.innerHTML='<svg width="84" height="84" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M42 8 71 25v34L42 76 13 59V25Z"/><ellipse cx="42" cy="45" rx="8" ry="15"/><path d="M35 41h14m-14 8h14m-13-9C19 11 13 55 34 46m14-6c17-29 23 15 2 6M39 31l-4-7m10 7 4-7"/></svg>';return box}
+ function blank(){const box=el('div','dm-art');
+ const icons={
+ 'Свечи':'<path d="M29 36h26v35H29z M29 44c9-8 15 11 26 0 M42 36V25 M42 9c-10 11-8 17 0 17 8-1 9-6 0-17Z M42 3v2 M24 19h-6 M59 19h6 M22 6l5 5 M62 6l-5 5"/>',
+ 'Подарки':'<path d="M17 37h50v34H17zM12 26h60v11H12zM37 26h10v45H37z M42 26C32-1 11 10 23 22q4 4 19 4C51-1 74 10 61 22q-5 4-19 4Z"/>',
+ 'Сотовый мёд':'<path d="M28 17l14 8v16l-14 8-14-8V25z M56 17l14 8v16l-14 8-14-8V25z M42 41l14 8v16l-14 8-14-8V49z M50 29l6-4 6 4 M22 29l6-4 6 4"/>',
+ 'Тара и изделия':'<ellipse cx="42" cy="18" rx="22" ry="7"/><path d="M20 18Q9 42 20 64q22 15 44 0 11-22 0-46 M17 28q25 12 50 0 M15 33q27 13 54 0 M15 51q27 13 54 0 M16 56q26 13 52 0 M31 24q-6 24 0 44 M53 24q6 24 0 44 M42 25v45"/>'
+ };
+ if(Object.hasOwn(icons,r.group)){box.innerHTML='<svg width="80" height="80" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">'+icons[r.group]+'</svg>';return box}
+ box.innerHTML='<svg width="84" height="84" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M42 8 71 25v34L42 76 13 59V25Z"/><ellipse cx="42" cy="45" rx="8" ry="15"/><path d="M35 41h14m-14 8h14m-13-9C19 11 13 55 34 46m14-6c17-29 23 15 2 6M39 31l-4-7m10 7 4-7"/></svg>';return box}
+ if(!r.photo&&/^Пыльца \d/.test(r.title)&&!r.pack)r={...r,photo:'pollen'};
  if(!r.photo&&/^Перга (450|0,6)/.test(r.title))r={...r,photo:'perga'};
  if(!Object.hasOwn(pics,r.photo)){const box=blank();box.dataset.kind=r.group||'';return box}
  const a=el('img');a.src=pics[r.photo];a.alt='';a.loading='lazy';a.onerror=()=>a.replaceWith(blank());return a
