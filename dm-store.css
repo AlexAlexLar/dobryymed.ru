@@ -56,4 +56,53 @@ html[data-dm] .offers,html[data-dm] .order-card,html[data-dm] .showcase.products
 .dm-root .dm-text{white-space:pre-wrap;overflow:auto;max-height:50dvh;font-size:15px;line-height:1.55;margin:20px 0;padding-right:10px;overflow-wrap:anywhere}
 .dm-root .dm-agree{align-items:flex-start;font-size:14px;cursor:pointer}.dm-agree input{margin-top:2px}.dm-root .dm-form [role=status]:empty{display:none}.dm-form [role=status]{font-size:14px;color:#7a3612}
 
+/* Навигация по сериям и галереи */
+.dm-menu:empty,.dm-note:empty{display:none}
+.dm-menu{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:20px 0 26px;scroll-margin-top:95px}
+.dm-root .dm-menu h2{grid-column:1/-1;font-size:25px;margin:0 0 6px}
+.dm-root .dm-series{flex-direction:column;padding:0 0 9px;gap:7px;border-radius:14px;overflow:hidden;background:#fffef9;line-height:1.2;font-size:14px}
+.dm-series img,.dm-series .dm-art{display:block;width:100%;aspect-ratio:1.5;object-fit:cover}
+.dm-series .dm-art{display:grid}.dm-series svg{height:70%;width:auto}
+.dm-root .dm-back{min-height:30px;background:transparent;color:#486849;border:0;padding:3px;font-size:13px;margin:0 auto}
+.dm-root .dm-back:hover{text-decoration:underline}
+.dm-inner>.dm-flex:last-of-type{margin-top:auto}
+.dm-inner,.dm-item,.dm-gallery,.dm-root .dm-inner select{min-width:0}
+.dm-root .dm-inner select{margin:0;text-overflow:ellipsis;padding:11px 8px}
+.dm-gallery{position:relative;touch-action:pan-y pinch-zoom}
+.dm-root .dm-zoom{position:relative;display:block;cursor:zoom-in;width:100%;border:0;padding:0;border-radius:0;overflow:hidden}
+.dm-root .dm-zoom img{width:100%;display:block;aspect-ratio:1.5;object-fit:cover}
+.dm-root .dm-zoom:focus-visible{outline-offset:-4px}
+.dm-magnify,.dm-root .dm-close,.dm-root .dm-turn{display:grid;place-items:center;width:38px;height:38px;min-height:38px;line-height:1;border-radius:50%;padding:0;font:normal 26px/1 Arial,sans-serif;color:#26462f;background:#fffef9f7;box-shadow:0 1px 5px #182b1922}
+.dm-magnify,.dm-root .dm-close{position:absolute;right:10px;top:10px}
+.dm-root .dm-close{width:44px;height:44px;z-index:1}
+.dm-controls{display:flex;gap:8px;align-items:center;padding:6px 12px;color:#29442e;background:#f5f3e9;line-height:1.3}
+.dm-photo-label,.dm-count{font-size:12px;font-weight:550}
+.dm-count{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dm-photo-label{flex:1}.dm-controls .dm-turn{flex:none}
+.dm-gallery:not(.dm-multiple):not(.dm-sample)>.dm-controls{display:none}
+.dm-gallery:has(.dm-viewer[open]){touch-action:auto}
+html:has(.dm-viewer[open]){overflow:hidden}
+.dm-root .dm-viewer{background:#fffef8;padding:0;margin:auto;border:none;color:#233b26;max-width:96vw;max-height:94dvh;width:min(96vw,1050px);border-radius:18px;overflow:auto;touch-action:pan-y pinch-zoom}
+.dm-viewer::backdrop{background:rgba(12,22,16,.85)}
+.dm-root .dm-viewer img{width:100%;height:auto;max-height:calc(94dvh - 90px);object-fit:contain;display:block;aspect-ratio:auto;background:#f9f7ee}
+.dm-viewer .dm-controls{padding:12px 18px;min-height:55px}
+.dm-viewer .dm-photo-label{font-size:16px}
+.dm-root .dm-viewer .dm-turn{height:44px;width:44px}
+@media(max-width:960px){.dm-menu{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:700px){
+ .dm-menu{gap:6px;grid-template-columns:repeat(4,minmax(0,1fr));scroll-margin-top:65px;margin-bottom:16px}
+ .dm-root .dm-series{font-size:12px;letter-spacing:-.25px;gap:5px;padding-bottom:6px;border-radius:11px}
+ .dm-root .dm-inner select{font-size:16px}
+ .dm-viewer .dm-controls{padding:9px;gap:6px}.dm-viewer .dm-photo-label{font-size:14px}
+ .dm-root .dm-turn{width:44px;height:44px}
+}
+@media(max-width:360px){.dm-menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dm-root .dm-inner .dm-flex:last-of-type>*{width:100%}
+.dm-root .dm-series{justify-content:flex-start}
+.dm-root .dm-series img,.dm-root .dm-series .dm-art{height:auto;max-height:88px;object-position:center}
+.dm-root .dm-series .dm-art{display:grid;align-content:center;justify-items:center;overflow:hidden}
+.dm-root .dm-series .dm-art svg{display:block;width:62%;height:auto;max-height:78px}
+.dm-root .dm-gallery:not(.dm-sample)>.dm-controls .dm-photo-label{font-size:13px}
+.dm-root .dm-zoom:focus-visible{outline-offset:-4px}
+
 .dm-stamp .dm-note{font-size:13px;margin-top:3px}.dm-form .dm-btn{width:100%;text-align:center}.dm-root .dm-form .dm-copy-btn{background:transparent;border-color:#94a984}.dm-copy{width:100%;padding:10px;font-size:15px}.dm-root .dm-stamp{margin-bottom:20px}.dm-art[data-kind="Свечи"]{background:#f9edd8}.dm-art[data-kind="Сотовый мёд"]{background:#fbedc3}.dm-art[data-kind="Подарки"]{background:#f6e1d4}
