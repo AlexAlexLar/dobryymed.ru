@@ -104,5 +104,50 @@ html:has(.dm-viewer[open]){overflow:hidden}
 .dm-root .dm-series .dm-art svg{display:block;width:62%;height:auto;max-height:78px}
 .dm-root .dm-gallery:not(.dm-sample)>.dm-controls .dm-photo-label{font-size:13px}
 .dm-root .dm-zoom:focus-visible{outline-offset:-4px}
+/* Сведения о выбранном сборе */
+.dm-root .dm-learn{padding:4px 0;min-height:36px;border:0;background:transparent;align-self:flex-start;justify-content:flex-start;gap:8px;border-radius:6px;font-size:14px;color:#456439;line-height:1.25;text-align:left}
+.dm-root .dm-learn:hover{color:#884700;text-decoration:underline;text-underline-offset:4px}
+.dm-root .dm-learn svg{display:block}
+html:has(.dm-story[open]){overflow:hidden}
+.dm-root .dm-story{color:#213d2c;border:0;background:#fffef9;margin:auto;padding:0;border-radius:24px;width:min(516px,94vw);max-width:100%;max-height:92vh;max-height:92dvh;overscroll-behavior:contain;box-shadow:0 15px 90px #0815063b;overflow:auto}
+.dm-root .dm-story::backdrop{background:rgba(19,35,24,.54)}
+.dm-story-sheet{padding:26px}
+.dm-story-head{display:flex;align-items:center;gap:15px;position:relative;border-bottom:1px solid #e5e2d3;padding-bottom:20px;margin-bottom:20px}
+.dm-root .dm-story-head img{display:block;width:78px;height:86px;flex:none;object-fit:cover;border-radius:13px;background:#f8f1e2}
+.dm-story-name{min-width:0;flex:1}
+.dm-story .dm-story-name .dm-caption{font-size:11px;margin-bottom:6px;color:#885213}
+.dm-root .dm-story h2{font:normal clamp(23px,3.5vw,29px)/1.12 Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere}
+.dm-root .dm-story .dm-story-x{width:42px;height:42px;min-height:42px;flex:none;padding:0;align-self:flex-start;font-size:26px;line-height:1;font-weight:400;background:#f4f4ec;border:1px solid transparent}
+.dm-root .dm-story .dm-story-x:hover{background:#eaeede}
+.dm-root .dm-story h3{font-size:16px;margin:0 0 9px}
+.dm-root .dm-story p,.dm-root .dm-story dd{white-space:pre-line;overflow-wrap:anywhere}
+.dm-root .dm-story p{font-size:15px;line-height:1.55;margin-bottom:12px}
+.dm-story dl{margin:0 0 18px}
+.dm-story dl div{display:grid;grid-template-columns:31% 1fr;gap:12px;padding:9px 0;border-top:1px solid #eeeadd;line-height:1.45}
+.dm-story dt,.dm-story-pack span{color:#626b58;font-size:14px}
+.dm-story dd{margin:0;font-size:15px}
+.dm-story-pack{padding:14px 17px;background:#f0f3e9;display:flex;flex-direction:column;gap:3px;border-radius:13px;margin:17px 0 0}
+.dm-story-pack strong{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.dm-story-foot{display:grid;gap:4px;margin-top:19px}
+.dm-root .dm-story-link{padding:13px 17px;text-align:center;border-radius:28px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;background:#385737;color:white;line-height:1.35}
+.dm-root .dm-story-link:hover{background:#244528}
+.dm-root .dm-story-return{background:transparent;border:0;color:#345633}
+.dm-root .dm-story-return:hover{text-decoration:underline}
+@media(max-width:560px){
+ .dm-root .dm-story{border-radius:24px 24px 0 0;width:100%;margin:auto 0 0;max-height:91dvh}
+ .dm-story-sheet{padding:20px 19px max(12px,env(safe-area-inset-bottom))}
+ .dm-story-head{gap:12px;padding-bottom:17px;margin-bottom:16px}
+ .dm-root .dm-story-head img{width:58px;height:70px}
+ .dm-story .dm-story-head h2{font-size:22px}
+ .dm-root .dm-learn{min-height:42px}
+}
+.dm-reading{margin-top:30px;color:#264329}
+.dm-reading h2{font:normal 28px/1.2 Georgia,serif;margin:22px 0 13px}
+.dm-reading-back{display:block;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+main[data-dm-article]>:not([data-dm-reading]){display:none!important}
+.dm-story-article{max-width:720px;margin:auto;font-size:18px;line-height:1.75;overflow-wrap:anywhere}
+.dm-story-article p{white-space:pre-line;margin:0 0 1.25em}
+.dm-story-article .dm-reading-kicker{font-size:14px;color:#845114;margin:25px 0 8px}
+.dm-story-article h1{margin:0 0 24px}
 
 .dm-stamp .dm-note{font-size:13px;margin-top:3px}.dm-form .dm-btn{width:100%;text-align:center}.dm-root .dm-form .dm-copy-btn{background:transparent;border-color:#94a984}.dm-copy{width:100%;padding:10px;font-size:15px}.dm-root .dm-stamp{margin-bottom:20px}.dm-art[data-kind="Свечи"]{background:#f9edd8}.dm-art[data-kind="Сотовый мёд"]{background:#fbedc3}.dm-art[data-kind="Подарки"]{background:#f6e1d4}
