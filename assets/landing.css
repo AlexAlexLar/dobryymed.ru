@@ -1,0 +1,15 @@
+/* До готовности сценария первая фотография доступна без элементов листания. */
+.slide-nav[hidden] { display: none !important; }
+.scene img, .cover img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.home a:focus-visible, .mast a:focus-visible, .home button:focus-visible, summary:focus-visible {
+  outline: 3px solid #bb7420;
+  outline-offset: 4px;
+}
+.hero :focus-visible { outline-color: #fff6d9 !important; }
+.mast:has(details[open]) { z-index: 110; }
+.home .products .shelf-title + .dm-tip { min-height: 1.45em; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .home .showcase img { transition: none; }
+}
+.home .showcase.products a[data-now] .dm-preview { display: none; }
