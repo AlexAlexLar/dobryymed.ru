@@ -37,7 +37,10 @@ const packOptions={
  'basket-cell-350':['Картонная корзинка на 2 баночки Сота по 0,35 кг','Сота · 2 × 350 г','basket-flowers'],
  'basket-cube-500':['Картонная корзинка на 2 баночки Куб по 0,5 кг','Куб · 2 × 500 г','basket-flowers']
 };
-const retailReady=fetch('/dm-packaging.json',{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(5000)})
+// Обычные переходы между статическими страницами перезагружают документ.
+const standalone=!!document.querySelector('script[data-dm-store]');
+const needsPackaging=!standalone||onCart()||location.pathname.startsWith('/catalog/packaging/');
+const retailReady=!needsPackaging?Promise.resolve(null):fetch('/dm-packaging.json',{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(5000)})
  .then(r=>r.json()).then(d=>/^\d{4}-\d\d-\d\d$/.test(d.date)&&d.offers?d:null).catch(()=>null);
 let retail=null;
 // Только утверждённые исполнения. У одной корзинки и бочонка может быть слово «Сота».
@@ -196,7 +199,7 @@ function save(){try{localStorage.setItem(BOOK,JSON.stringify(cash));}catch{cache
 function badge(){
  let btn=document.querySelector('.dm-bag');if(!btn){btn=href('','/cart/','dm-bag');const head=document.querySelector('header.mast'); if(head)head.after(btn);else document.body.prepend(btn)}
  const count=cash.reduce((n,x)=>n+x.qty,0);
- btn.textContent='Корзина'+(count?' · '+count:'');btn.href=onCart()?'#dm-order':'/cart/';btn.style.display=onCart()&&!count?'none':'flex';
+ btn.textContent='Корзина'+(count?' · '+count:'');btn.href=onCart()?'#dm-order':'/cart/';btn.hidden=onCart()&&!count;
  for(const b of document.querySelectorAll('button[data-dm-key]')){
   const q=cash.find(x=>x.key===b.dataset.dmKey)?.qty;
   b.textContent=q?'Добавлено · '+q:'В корзину'
@@ -335,7 +338,8 @@ const readStories=()=>fetch('/dm-sbory.json',{credentials:'omit',cache:'no-cache
 }).catch(()=>{});
 const lookupStory=id=>Object.hasOwn(published,id)&&published[id]?.publish===true?published[id]:{};
 const txtStory=x=>typeof x==='string'?x.trim():'';
-const storyReady=readStories();
+const needsStories=!standalone||onCart()||/^\/(articles\/?$|catalog\/(honey|bee-products)(\/|$))/.test(location.pathname);
+const storyReady=needsStories?readStories():Promise.resolve();
 function addStoryButton(one,container,current){
  const caption=isHoney(one)?'Подробнее о сборе':'Подробнее о продукте';
  const open=button(caption,()=>showStory(current(),open),'dm-learn');
@@ -577,7 +581,7 @@ function hydrate(){
  if(onCart()){
   document.documentElement.dataset.dmCart='';
   const old=document.querySelector('main#content');if(!old||document.querySelector('[data-dm-main]'))return;
-  const root=el('main','dm-root');root.dataset.dmMain='1';const area=el('div','dm-page'),cart=el('section'),shop=el('section');shop.id='shop';cart.id='dm-order';cart.style.scrollMarginTop='80px';
+  const root=el('main','dm-root');root.dataset.dmMain='1';root.id='cart-content';document.querySelector('a[href="#content"],a[href="#cart-content"]')?.setAttribute('href','#cart-content');const area=el('div','dm-page'),cart=el('section'),shop=el('section');shop.id='shop';cart.id='dm-order';
   shop.append(el('h2','','Весь ассортимент'));
   area.append(cart,shop);root.append(area);old.after(root);renderCart(cart);if(ready)list(shop,items);else shop.append(warning('Каталог временно недоступен. Вы можете оформить заказ по телефону.'),href('Позвонить','tel:+79210935990'));
   if(location.hash==='#shop')shop.scrollIntoView();
@@ -669,7 +673,7 @@ async function start(){
  else {const v=await next;if(v)showPrices(v)}
  document.documentElement.dataset.dm='1';hydrate();
  let tick;
- new MutationObserver(list=>{if(list.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&!n.closest('.dm-root,.dm-bag,.dm-tip')))){clearTimeout(tick);tick=setTimeout(hydrate,120)}}).observe(document.body,{childList:true,subtree:true});
+ if(!standalone)new MutationObserver(list=>{if(list.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&!n.closest('.dm-root,.dm-bag,.dm-tip')))){clearTimeout(tick);tick=setTimeout(hydrate,120)}}).observe(document.body,{childList:true,subtree:true});
  window.addEventListener('pageshow',e=>{if(e.persisted&&!busy)location.reload()});
  window.addEventListener('storage',e=>{if(e.key===BOOK){load();badge();if(onCart())location.reload()}});
  const v=await next;if(v)await refresh(v);

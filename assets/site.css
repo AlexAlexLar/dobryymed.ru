@@ -1,0 +1,22 @@
+/* Фотографии с фиксированной областью кадра, включая обложки статей. */
+.dm-fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mast:has(details[open]) { z-index: 110; }
+.mast a:focus-visible, main a:focus-visible, main button:focus-visible, summary:focus-visible {
+  outline: 3px solid #bb7420;
+  outline-offset: 4px;
+}
+.dm-bag[hidden], .slide-nav[hidden] { display: none !important; }
+#dm-order { scroll-margin-top: 80px; }
+.hero :focus-visible { outline-color: #fff6d9 !important; }
+.home .products .shelf-title + .dm-tip { min-height: 1.45em; }
+.home .showcase.products a[data-now] .dm-preview { display: none; }
+#gallery button[data-src] { border-color: transparent; opacity: .6; }
+#gallery button[data-src]:hover { opacity: .94; }
+#gallery button[aria-current] { border-color: white; opacity: 1; }
+html:has(#gallery dialog[open]) { overflow: hidden; }
+#gallery dialog button:focus-visible { outline: 2px solid #ffc040; outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .showcase img { transition: none; }
+}
+.dm-bag:not([hidden]) { display: flex; }
