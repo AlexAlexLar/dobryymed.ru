@@ -151,3 +151,23 @@ main[data-dm-article]>:not([data-dm-reading]){display:none!important}
 .dm-story-article h1{margin:0 0 24px}
 
 .dm-stamp .dm-note{font-size:13px;margin-top:3px}.dm-form .dm-btn{width:100%;text-align:center}.dm-root .dm-form .dm-copy-btn{background:transparent;border-color:#94a984}.dm-copy{width:100%;padding:10px;font-size:15px}.dm-root .dm-stamp{margin-bottom:20px}.dm-art[data-kind="Свечи"]{background:#f9edd8}.dm-art[data-kind="Сотовый мёд"]{background:#fbedc3}.dm-art[data-kind="Подарки"]{background:#f6e1d4}
+/* Предметные снимки в прайсе могут быть и вертикальными, и горизонтальными. */
+.dm-root .dm-pack .dm-zoom img,.dm-root .dm-series img,.dm-root .dm-line img[src*="/pack-202612/"]{object-fit:contain;background:#fff}
+.dm-root .dm-pack .dm-zoom img{aspect-ratio:1.24}
+.dm-root .dm-pack .dm-zoom{background:#fff}
+.dm-root .dm-pack .dm-controls{min-height:54px;gap:6px;padding:7px 9px}
+.dm-root .dm-pack .dm-controls .dm-photo-label{min-width:0;overflow-wrap:anywhere}
+.dm-root .dm-pack .dm-controls .dm-turn{width:34px;height:36px;min-height:36px}
+.dm-root .dm-series img{max-height:92px;aspect-ratio:1.28}
+.dm-root .dm-series span{max-width:100%;padding:0 2px;overflow-wrap:anywhere}
+.dm-root .dm-pack .dm-spec{font-size:14px;line-height:1.4;color:#52614d}
+.dm-root .dm-pack .dm-origin{font-size:12px;text-align:center;color:#626856}
+.dm-root .dm-spec:empty,.dm-root .dm-origin:empty{display:none}
+.dm-root .dm-pack .dm-inner .dm-flex:last-of-type>*{width:100%}
+.dm-root .dm-pack .dm-inner select{width:100%;max-width:100%}
+@media(min-width:1100px){.dm-root .dm-menu{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:600px){.dm-root .dm-pack .dm-zoom img{aspect-ratio:1.3}.dm-root .dm-pack .dm-controls .dm-turn{width:42px;height:42px}}
+.dm-root .dm-pack .dm-inner .dm-price{margin-top:auto}
+.dm-root .dm-pack .dm-inner>.dm-flex:last-of-type{margin-top:0}
+.dm-root .dm-pack .dm-origin{text-align:left}
+.dm-root .dm-pack .dm-inner select:focus-visible{outline:2px solid #37583a;outline-offset:2px}

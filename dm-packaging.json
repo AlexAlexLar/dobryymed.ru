@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-28",
+  "offers": {
+    "sota-light": {
+      "price": 700,
+      "available": true
+    },
+    "sota-dark": {
+      "price": 700,
+      "available": true
+    },
+    "sota-glass": {
+      "price": 750,
+      "available": true
+    },
+    "spoon-13": {
+      "price": 50,
+      "available": true
+    },
+    "spoon-14.5": {
+      "price": 80,
+      "available": true
+    },
+    "spoon-19": {
+      "price": 90,
+      "available": true
+    },
+    "spoon-45": {
+      "price": 120,
+      "available": true
+    },
+    "box-wood": {
+      "price": 1800,
+      "available": false
+    },
+    "box-card": {
+      "price": 280,
+      "available": true
+    },
+    "basket-cube-350": {
+      "price": 230,
+      "available": true
+    },
+    "basket-cell-350": {
+      "price": 250,
+      "available": true
+    },
+    "basket-cube-500": {
+      "price": 250,
+      "available": true
+    }
+  }
+}
