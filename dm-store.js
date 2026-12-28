@@ -21,7 +21,45 @@ const sizeOf=r=>r.title.match(/\d+(?:[.,]\d+)?\s*(?:кг|литр[аов]*|см|
 for(const id of ["barrel-1","barrel-2","barrel-3","barrel-4","barrel-5","barrel-6","barrel-7","barrel-8","barrel-9","barrel-10","barrel-11","barrel-12","barrel-13","barrel-14","barrel-15","barrel-16","barrel-17","barrel-18","barrel-19","barrel-20","barrel-21","barrel-22","barrel-23","barrel-24","barrel-25","barrel-26","barrel-27","barrel-28","barrel-29","barrel-30","barrel-31","barrel-32","stick-16","stick-10","stick-8","spoon-13","spoon-birch","barrel-health","barrel-buckwheat","barrel-pollen","comb-wood","comb-card","basket-cube","basket-flowers"])pics[id]='/images/thumb/pack-202612/'+id+'.webp';
 const packDimensions={"dm-887a7605f543d275":"50 × 80","dm-fcda72bb3775427b":"60 × 95","dm-7f003e11cc3cfa3a":"80 × 115","dm-3131f52291a987d3":"105 × 150","dm-136d98c82a7f4552":"120 × 180","dm-b3c4ce2752d371c9":"125 × 190","dm-3b78c04cdd0fec39":"140 × 215","dm-82282a24bbd5cb2c":"160 × 230","dm-a7902d3dba0a4ebf":"185 × 255","dm-295a4185a250e765":"210 × 280","dm-4de7f12a6314d5de":"220 × 300","dm-526e59532c454c8c":"230 × 325","dm-f25b6e69daaaa2d6":"250 × 347","dm-026630cd1dc4d3f6":"280 × 380","dm-ed8117685a37b88b":"300 × 390","dm-97d7fe233055fe48":"85 × 95","dm-b45f35baa4bdbdcd":"95 × 120","dm-36cb754764810a70":"120 × 145","dm-c974100d7b246977":"135 × 160","dm-881d3c29c5c5b321":"150 × 175","dm-6379d94fc17512b2":"185 × 195","dm-12bce01131aed30c":"195 × 210","dm-ba8931913563df4c":"205 × 225","dm-8a417c0f28712706":"240 × 250","dm-28d295d6c908c13e":"250 × 260","dm-08ad98cc286176e6":"260 × 280","dm-e2771462d8a44c2d":"85 × 96","dm-214c4af8d78a711a":"95 × 121","dm-2a5e663bcd602333":"120 × 146","dm-c11532d79bd3fff4":"160 × 135","dm-410a946505e84cd5":"175 × 150","dm-c3439c366715389e":"195 × 180","dm-a6d7ad8bbdc26168":"90 × 110","dm-f5458363af073756":"100 × 125","dm-ff6eb2e107108334":"115 × 156","dm-d8aeb933bb5e7a1c":"138 × 180","dm-543983d1f040e872":"85 × 95","dm-06a225f2df332890":"95 × 120","dm-a0323d12da62db84":"120 × 145","dm-6cbc09a9d943a0b5":"135 × 160","dm-99b44b4cb8a8907d":"150 × 175","dm-0697b84bf1c6ffb5":"90 × 92","dm-42efcf16f869c34e":"110 × 112","dm-cf181a67ea5194d2":"125 × 124","dm-74659c470abcae1f":"150 × 143","dm-f4085508ae91678d":"170 × 160","dm-05525cff18cd28eb":"190 × 180","dm-0ef4fc977b71e6f9":"210 × 178","dm-6c187602c7e50016":"215 × 205","dm-66d162fe1cb1ecbd":"240 × 230","dm-f2b26b8c6104f451":"260 × 250","dm-c4513171c0b70263":"280 × 270","dm-f1f222d20e11ef16":"320 × 310","dm-5e1720e990acdf97":"90 × 92","dm-5bae3885ed04530a":"110 × 112","dm-6ac21e1484b130cd":"125 × 124","dm-051d076beb682b42":"150 × 143","dm-4347f031f46c930c":"170 × 160","dm-e13623471a64839c":"190 × 180","dm-e32dc866b60c71d6":"210 × 178","dm-20a19bf15fff278e":"215 × 205","dm-54d5ad6b3884236b":"240 × 230","dm-c88546c42ac6f6e0":"260 × 250","dm-36329784581d068d":"280 × 270","dm-78e728eb88d87c4f":"320 × 310","dm-19ab4aa82d1fad2a":"90 × 92","dm-9d3c94b2bada33b7":"110 × 112","dm-753b17554cecc4a2":"125 × 124","dm-d437ba9d67a345b2":"150 × 143","dm-e8d7083e8e4b4d56":"170 × 160","dm-02bcb70fad4fdf99":"190 × 180","dm-7f380e08f76152a2":"200 × 190","dm-e961e62187f3ac6f":"215 × 205","dm-8241956d1829b505":"240 × 230","dm-63f80921a69814cc":"260 × 250","dm-16f9c4544f914ebd":"280 × 270","dm-c5ff612765f721a4":"320 × 310","dm-817a82b7b38b17a0":"350 × 340","dm-7df96f9d0b976c2f":"90 × 92","dm-27f25310aaf0fcd3":"110 × 112","dm-3600b2c7435fffcb":"125 × 124","dm-7dac1e6e7e269401":"150 × 143","dm-089c3dac263018b5":"170 × 160","dm-a0b04e423308d457":"190 × 180","dm-25aea9fa529efe87":"200 × 190","dm-9529c86ab92c0e07":"215 × 205","dm-5cd81950f7deb3cd":"240 × 230","dm-4d7d8f444c8a7969":"260 × 250","dm-ef23d9326e335236":"265 × 255","dm-e4778dd47b82b1bc":"280 × 270","dm-4a84b9bd1a7c2680":"320 × 310","dm-fd0bd10b32becd20":"350 × 340","dm-8c0aa45548336802":"90 × 92","dm-34e10d4ba9b86321":"110 × 112","dm-5997ceba8eaa0eb4":"125 × 124","dm-f862c1216f94fdd5":"150 × 143","dm-75fd3a53be5495d2":"170 × 160","dm-c6d0a37b16170495":"190 × 180","dm-e0bdddbff07df316":"200 × 190","dm-90154b37d6d466ed":"215 × 205","dm-73e6346989fde2a9":"240 × 230","dm-8d49af48666afdb1":"260 × 250","dm-75afe4e15cb55f78":"280 × 270","dm-a5e45716ff42ebb8":"320 × 310","dm-09b758d569250572":"350 × 340","dm-f0600b92321d1184":"90 × 92","dm-827df75f46cc8c79":"110 × 112","dm-182ff196d9451ddd":"125 × 124","dm-0400406e02631552":"150 × 143","dm-075721a65712044d":"170 × 160","dm-56833ed89baa137c":"190 × 180","dm-ea989890a5e6c83b":"200 × 190","dm-d0fa5abd5d24689f":"215 × 205","dm-da96012e7aa2fe66":"240 × 230","dm-8bd7b70711d1f5f8":"260 × 250","dm-d5b35cebe5ac2dfa":"280 × 270","dm-156ffb2f4873d5f4":"320 × 310","dm-80fdc00e3970a822":"350 × 340","dm-98929fbf86cf99ea":"90 × 92","dm-da7d4f8ecd107f89":"110 × 112","dm-d1316eecbe0597a1":"125 × 124","dm-e916b2a0938e9422":"150 × 143","dm-1d52d28fd6f93bca":"170 × 160","dm-ae54efdb9bb9b17b":"190 × 180","dm-60eec8582e87ddb2":"200 × 190","dm-42f952dd8db82b19":"215 × 205","dm-5e47cd3e4bc825f4":"240 × 230","dm-35c6719326250674":"260 × 250","dm-26ee0aad5ecc2105":"280 × 270","dm-8166c7adb54ab2a0":"320 × 310","dm-23adcf2e079372a3":"350 × 340","dm-24a510657dd69637":"90 × 92","dm-fe26fc77fc4ef4d3":"110 × 112","dm-8ab3aef9db64f4e0":"125 × 124","dm-6499bf16cc74e28a":"150 × 143","dm-3b51349979753e6c":"170 × 160","dm-6a58dc38021858d6":"190 × 180","dm-7ef808a9d12d5dd9":"190 × 180","dm-0e513f1ae285cc45":"200 × 190","dm-8c77396fc00beb3e":"215 × 205","dm-f9da56b9725d588f":"240 × 230","dm-df2729e1f946f537":"260 × 250","dm-ff9400a232460c89":"280 × 270","dm-967e0c9a333be98c":"320 × 310","dm-74e35d144469d331":"350 × 340","dm-8409c198a6446430":"95 × 115","dm-59c6d5b9059f59ef":"110 × 130","dm-abd965b12afab6c5":"125 × 150","dm-9641362b3e62ba19":"130 × 160","dm-efb1dd02675d66b2":"170 × 160","dm-8f31ea8ca9a468b4":"150 × 190","dm-d73493c4ff3a1eea":"180 × 260","dm-35c076692d0c7c78":"95 × 115","dm-f5082dee9c63e457":"110 × 130","dm-fcbcf3e292a56228":"125 × 150","dm-5c60076dbeb15749":"130 × 160","dm-b79be2a8ff76d64d":"80 × 210","dm-3dd431fd83093e61":"105 × 230","dm-563aa5da9161cdf0":"120 × 260","dm-3a5cb9faf21a2b04":"80 × 210","dm-e84e34c037039129":"105 × 230","dm-42d8f37af2426de4":"120 × 260","dm-a03dc3d2f182c363":"130 × 290","dm-7fae5eabc8da1916":"160 × 310","dm-a2c53be8df847c30":"180 × 330","dm-9f1a0d9c8a320492":"200 × 120","dm-39984cbd2a561cb8":"210 × 160","dm-ade19822285ca510":"220 × 190","dm-305cf2bbb0f1f818":"200 × 120","dm-fd485b88e7b99e28":"210 × 160","dm-c9132c6e6812e58a":"220 × 190","dm-c1274087cc08bbaf":"250 × 240","dm-f13f46d85e046b46":"260 × 240","dm-c579a1894fbf3e74":"70 × 90","dm-1b57de63c38997e9":"80 × 105","dm-8dbd74cea0133080":"90 × 130","dm-46f8068d97f94377":"110 × 140","dm-36a6936190ba9333":"125 × 150","dm-b6a595b82a7c8572":"100 × 127","dm-11d56cc9118ec458":"126 × 153","dm-9e6c9136185b4641":"136 × 173","dm-1ae8516d2ff9e672":"144 × 179","dm-8fb26efa604a71bc":"152 × 192","dm-e1e9b7f2815581c4":"190 × 237","dm-8d108bfd84febe01":"80 × 140","dm-1a2fdb533bc11abe":"140 × 120","dm-b520e3acd6b3e27d":"80 × 140","dm-9078510a6c7450b7":"140 × 120","dm-82f3f738e2a90fa7":"95 × 270","dm-894c406fabc4e9f6":"105 × 290","dm-9904fb5b1edb87da":"125 × 350","dm-46aa44fcb6202bf4":"70 × 90","dm-cde3b23f2818255a":"80 × 105","dm-942dd5e0db8239cb":"90 × 130","dm-9327c2ada5a9c43c":"110 × 140","dm-a2b33fcc2e6e16f5":"125 × 150","dm-4b6dcb84cf4e585c":"90 × 92","dm-e4290fddba9b338a":"110 × 112","dm-1f2500f0cab64eb4":"125 × 124","dm-b4d6e696704a13e5":"90 × 92","dm-36f1bcd95fea3528":"110 × 112","dm-c2fb4f1952f7b264":"125 × 124","dm-1ebd766b3d45b718":"150 × 143","dm-f10fe2fedfedbaea":"90 × 92","dm-e0879944854ea8f1":"110 × 112","dm-67fbd3ab4d6e3f6d":"125 × 124"};
 const boxes='Шкатулки для сотового мёда',baskets='Корзинки',spoons='Деревянные ложки';
-const seriesOrder=['Медок','Царский','Сота',boxes,baskets,'Туесок','Купеческий','Бондарь','Пасечник','Медведь','Кадушка','Пенёк','Улей','Кубик','Горшочек','Хохлома','Церковь','Дупло','Палочка',spoons];
+const barrelSeries={
+ 'barrel-1':'Медок',
+ 'barrel-2':'Царский',
+ 'barrel-3':'Туесок',
+ 'barrel-4':'Туесок с кольцами · крышка-защёлка',
+ 'barrel-5':'Туесок · плотная крышка',
+ 'barrel-6':'Туесок · крышка-защёлка',
+ 'barrel-7':'Купеческий светлый',
+ 'barrel-8':'Купеческий тёмный',
+ 'barrel-9':'Бондарь светлый · крышка-защёлка',
+ 'barrel-10':'Бондарь светлый · крышка-шишечка',
+ 'barrel-11':'Бондарь тёмный · крышка-защёлка',
+ 'barrel-12':'Бондарь тёмный · крышка-шишечка',
+ 'barrel-13':'Бондарь двухцветный · крышка-защёлка',
+ 'barrel-14':'Бондарь двухцветный · крышка-шишечка',
+ 'barrel-15':'Пасечник',
+ 'barrel-16':'Пасечник с ложкой',
+ 'barrel-17':'Медведь на крышке · ручная работа',
+ 'barrel-18':'Медведь на крышке · выточка на станке',
+ 'barrel-19':'Медведь на подставке · ручная работа',
+ 'barrel-20':'Медведь на подставке · выточка на станке',
+ 'barrel-21':'Кадушка',
+ 'barrel-22':'Пенёк',
+ 'barrel-23':'Улей',
+ 'barrel-24':'Кубик',
+ 'barrel-25':'Горшочек с ложкой',
+ 'barrel-26':'Горшочек Хохлома',
+ 'barrel-27':'Горшочек Хохлома с кольцами',
+ 'barrel-28':'Церковь',
+ 'barrel-29':'Сота светлая',
+ 'barrel-30':'Сота тёмная',
+ 'barrel-31':'Сота со стеклом',
+ 'barrel-32':'Дупло',
+ 'barrel-health':'Бондарь двухцветный · Бочонок здоровья',
+ 'barrel-buckwheat':'Бондарь тёмный · Гречишный мёд',
+ 'barrel-pollen':'Бондарь двухцветный · Пыльца',
+};
+const seriesOrder=[...Object.values(barrelSeries).slice(0,32),'Палочка',spoons,...Object.values(barrelSeries).slice(32),boxes,baskets];
+const seriesName=r=>wood(r)&&barrelSeries[r.photo]||heading(r);
 const shortSeries={[boxes]:'Шкатулки',[spoons]:'Ложки','Палочка':'Палочки'};
 const packOptions={
  'sota-light':['Бочонок Сота светлый на 0,5 кг','Светлая · 0,5 кг','barrel-29'],
@@ -95,9 +133,10 @@ function withPackaging(list){
  return list
 }
 function packCaption(r){
+ if(barrelSeries[r.photo])return barrelSeries[r.photo];
  if(r.photo==='spoon-birch')return 'Ложки из берёзы';
  if(r.photo==='basket-flowers')return 'Корзинка с жёлтыми цветами';
- if(r.photo==='barrel-14')return 'Бондарь · Двухцветный, шишечка';
+ 
  if(r.packCode)return [shortSeries[heading(r)]||heading(r),optionText(r).split(' · 145')[0]].join(' · ');
  if(/^Палочка/.test(r.title))return 'Палочка · '+sizeOf(r);
  return [heading(r),styleOf(r)].filter(Boolean).join(' · ')
@@ -182,7 +221,11 @@ function optionText(r){
  if(r.group==='Мёд'&&/Стекло/i.test(t)&&!/стекло/i.test(r.pack))kind=t.slice(t.indexOf('Стекло'));
  return [kind,r.pack,r.year].filter(Boolean).join(' · ')||t
 }
-function variant(r){return [optionText(r),outdated?'':rub(r.price),!r.buy?'Уточнить наличие':''].filter(Boolean).join(' · ')}
+function capacity(r){
+ const size=sizeOf(r)||optionText(r);
+ return /уплотнителем/i.test(r.title+' '+r.pack)?size+' · с уплотнителем':size
+}
+function variant(r){return [wood(r)&&barrelSeries[r.photo]?capacity(r):optionText(r),outdated?'':rub(r.price),!r.buy?'Уточнить наличие':''].filter(Boolean).join(' · ')}
 function mass(r){
  const s=(wood(r)||/масло|наполнение/.test(r.title)?sizeOf(r):r.pack).replace(',','.');
  return (parseFloat(s)||0)*(/кг|литр/.test(s)?1000:1)
@@ -441,8 +484,8 @@ function list(host,src){
   grid.replaceChildren();menu.replaceChildren();
   const parts=normalize(q.value).trim().split(/\s+/),groups=new Map();
   for(let r of src){
-   if(cat.value&&cat.value!==r.group||active.checked&&r.state!=='В наличии'||!parts.every(p=>normalize([heading(r),styleOf(r),r.title,detail(r),r.group,wood(r)?optionText(r):"",wood(r)?['упаковка',packNote(r),shortSeries[heading(r)],heading(r)===boxes?'сотовый мёд соты бокс':heading(r)===baskets?'корзиночки корзина банки картон':heading(r)===spoons?'ложка':heading(r)==='Палочка'?'':'бочонки бочонок'].join(' '):''].join(' ')).includes(p)))continue;
-   const k=[heading(r),r.group].join('|');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)
+   if(cat.value&&cat.value!==r.group||active.checked&&r.state!=='В наличии'||!parts.every(p=>normalize([seriesName(r),heading(r),styleOf(r),r.title,detail(r),r.group,wood(r)?optionText(r):"",wood(r)?['упаковка',packNote(r),shortSeries[heading(r)],heading(r)===boxes?'сотовый мёд соты бокс':heading(r)===baskets?'корзиночки корзина банки картон':heading(r)===spoons?'ложка':heading(r)==='Палочка'?'':'бочонки бочонок'].join(' '):''].join(' ')).includes(p)))continue;
+   const k=[seriesName(r),r.group].join('|');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)
   }
   const all=[...groups.values()],anchor=location.hash.slice(1);
   const match=g=>g.some(r=>r.photo===anchor||r.key===anchor);
@@ -450,13 +493,13 @@ function list(host,src){
   if(anchor&&!series)all.sort((a,b)=>Number(match(b))-Number(match(a)));
   count.textContent=all.length?(series?'Серий — ':'Товаров — ')+groups.size+' · вариантов — '+all.reduce((n,g)=>n+g.length,0):'Измените запрос или снимите фильтр наличия.';
   if(series){
-   const rank=g=>{const i=seriesOrder.indexOf(heading(g[0]));return i<0?100:i};
+   const rank=g=>{const i=seriesOrder.indexOf(seriesName(g[0]));return i<0?100:i};
    all.sort((a,b)=>rank(a)-rank(b));
    menu.append(el('h2','','Выберите серию'))
   }
   for(let g of all.slice(0,series?all.length:limit)){
    g.sort((a,b)=>(anchor?Number(b.photo===anchor||b.key===anchor)-Number(a.photo===anchor||a.key===anchor):0)||Number(b.buy)-Number(a.buy)||b.year-a.year||mass(a)-mass(b)||a.price-b.price);
-   const one=g[0],name=heading(one),selected=note(''),info=el('div','dm-inner'),sel=el('select'),line=el('div','dm-flex'),action=el('div','dm-flex');
+   const one=g[0],name=seriesName(one),isBarrel=wood(one)&&!!barrelSeries[one.photo],selected=note(''),info=el('div','dm-inner'),sel=el('select'),line=el('div','dm-flex'),action=el('div','dm-flex');
    const photo=gallery(g,name,pickPhoto),styles=[...new Set(g.map(styleOf))],designSelect=el('select');
    const card=node('article','dm-item',photo.box,info);card.tabIndex=-1;card.dataset.variants=g.length;
    if(wood(one))card.classList.add('dm-pack');
@@ -467,13 +510,13 @@ function list(host,src){
     nav.append(picture(g.find(r=>r.photo)||one),el('span','',shortSeries[name]||name));
     nav.setAttribute('aria-label',name);nav.dataset.series=one.photo||one.key;menu.append(nav)
    }
-   sel.setAttribute('aria-label',wood(one)?'Размер и цена':'Фасовка и год');
+   sel.setAttribute('aria-label',isBarrel?'Вместимость · '+name:wood(one)?'Размер и цена':'Фасовка и год');
    designSelect.setAttribute('aria-label','Исполнение');
    for(const style of styles)designSelect.add(new Option(style||'Стандартное',style));
    info.append(el('div','dm-caption',one.group),el('h3','',name));
    if(hasStory(one))addStoryButton(one,info,()=>g[Number(sel.value)]);
    const specs=el('div','dm-spec'),origin=el('small','dm-origin');
-   if(styles.length>1)info.append(designSelect);
+   if(!isBarrel&&styles.length>1)info.append(designSelect);
    if(g.length>1)info.append(sel);
    selected.setAttribute('aria-live','polite');line.setAttribute('aria-live','polite');
    info.append(selected);
@@ -491,6 +534,7 @@ function list(host,src){
     if(wood(r)){
      specs.textContent=packNote(r);
      origin.textContent=r.retailDate?'По прайсу от '+r.retailDate.split('-').reverse().join('.'):'';
+     if(isBarrel)selected.textContent=g.length===1?capacity(r):"";
      if(g.length>1&&(r.packCode||styles.length>1))selected.textContent='';
      if(r.packCode?.startsWith('box-'))specs.textContent='Для магазинной рамки с сотовым мёдом.';
     }
@@ -512,7 +556,7 @@ function list(host,src){
    }
    function sizes(preferred){
     sel.replaceChildren();
-    const subset=g.filter(r=>styleOf(r)===designSelect.value);
+    const subset=isBarrel?g:g.filter(r=>styleOf(r)===designSelect.value);
     subset.sort((a,b)=>b.year-a.year||mass(a)-mass(b)||a.price-b.price);
     for(const r of subset)sel.add(new Option(variant(r),String(g.indexOf(r))));
     const requested=preferred||(firstChoice&&subset.find(r=>r.key===anchor||r.photo===anchor));

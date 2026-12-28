@@ -171,3 +171,15 @@ main[data-dm-article]>:not([data-dm-reading]){display:none!important}
 .dm-root .dm-pack .dm-inner>.dm-flex:last-of-type{margin-top:0}
 .dm-root .dm-pack .dm-origin{text-align:left}
 .dm-root .dm-pack .dm-inner select:focus-visible{outline:2px solid #37583a;outline-offset:2px}
+
+/* Full series names in the packaging directory */
+.dm-root .dm-menu:has(.dm-series[data-series^="barrel-"]) {
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));
+}
+.dm-root .dm-menu .dm-series[data-series] {height:auto;min-width:0;gap:6px;padding:5px 5px 9px}
+.dm-root .dm-menu .dm-series[data-series] span {white-space:normal;line-height:1.28;text-wrap:balance;font-size:13px}
+.dm-root .dm-menu .dm-series[data-series] img {width:100%;height:92px;object-fit:contain}
+.dm-root .dm-pack h3 {height:auto;max-height:none;white-space:normal;line-height:1.3;text-wrap:balance;-webkit-line-clamp:unset}
+@media(max-width:520px){
+ .dm-root .dm-menu:has(.dm-series[data-series^="barrel-"]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
