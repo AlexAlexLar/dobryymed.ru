@@ -59,7 +59,7 @@ const barrelSeries={
  'barrel-pollen':'Бондарь двухцветный · Пыльца',
 };
 const seriesOrder=[...Object.values(barrelSeries).slice(0,32),'Палочка',spoons,...Object.values(barrelSeries).slice(32),boxes,baskets];
-const seriesName=r=>wood(r)&&barrelSeries[r.photo]||heading(r);
+const seriesName=r=>r.ed?.title||wood(r)&&barrelSeries[r.photo]||heading(r);
 const shortSeries={[boxes]:'Шкатулки',[spoons]:'Ложки','Палочка':'Палочки'};
 const packOptions={
  'sota-light':['Бочонок Сота светлый на 0,5 кг','Светлая · 0,5 кг','barrel-29'],
@@ -77,7 +77,7 @@ const packOptions={
 };
 // Обычные переходы между статическими страницами перезагружают документ.
 const standalone=!!document.querySelector('script[data-dm-store]');
-const needsPackaging=!standalone||onCart()||location.pathname.startsWith('/catalog/packaging/');
+const needsPackaging=!standalone||onCart()||location.pathname==='/'||location.pathname.startsWith('/catalog/packaging/');
 const retailReady=!needsPackaging?Promise.resolve(null):fetch('/dm-packaging.json',{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(5000)})
  .then(r=>r.json()).then(d=>/^\d{4}-\d\d-\d\d$/.test(d.date)&&d.offers?d:null).catch(()=>null);
 let retail=null;
@@ -249,6 +249,7 @@ function badge(){
  }
 }
 function picture(r){
+ if(r.ed?.imgs?.[0]){const image=el('img');image.loading='lazy';image.alt=r.ed.title||'';image.src=r.ed.imgs[0];return image}
  function blank(){const box=el('div','dm-art');
  const shapes={
  'Шкатулки для сотового мёда':'<path d="M8 32l47-16 21 13-47 16L8 32v22l21 15 47-16V29M29 45v24M8 39l21 14 47-16M44 48v6l12-4v-6"/>',
@@ -275,7 +276,9 @@ function picture(r){
 }
 function gallery(g,name,onPick){
  const box=el('div','dm-gallery'),slides=[];
- for(const r of g){
+ const custom=g[0].ed?.imgs;
+ if(custom?.length)custom.forEach((url,i)=>slides.push({url,thumb:url,id:'custom-'+i,caption:name}));
+ else for(const r of g){
   const id=r.photo;
   if(!id||!Object.hasOwn(pics,id)||slides.some(s=>s.id===id))continue;
   const src=pics[id],full=src.replace('/thumb/','/');
@@ -300,7 +303,7 @@ function gallery(g,name,onPick){
  }
  function browse(step){
   update(i+step);
-  if(wood(g[0]))onPick(slides[i].id)
+  if(!custom?.length&&wood(g[0]))onPick(slides[i].id)
  }
  function controls(parent){
   const label=el('span','dm-photo-label');label.setAttribute('aria-live','polite');
@@ -331,6 +334,7 @@ function gallery(g,name,onPick){
  if(slides.length>1)box.classList.add('dm-multiple');
  controls(box);update(0);
  return {box,select:r=>{
+  if(custom?.length)return;
   const at=slides.findIndex(s=>s.id===r.photo);
   if(at>=0&&slides[i].id!==r.photo)update(at);
   box.classList.toggle('dm-sample',at<0);
@@ -339,6 +343,7 @@ function gallery(g,name,onPick){
 }
 function onCart(){return /^\/cart\/?$/.test(location.pathname)}
 function orderLabel(r){
+ if(r.ed?.title)return [r.ed.title,styleOf(r),optionText(r)].filter(Boolean).join(' · ');
  if(wood(r))return [heading(r),styleOf(r),optionText(r)].filter(Boolean).join(' · ');
  return [r.title,detail(r)].filter(Boolean).join(' · ')
 }
@@ -374,7 +379,7 @@ function storyGroup(r){
 }
 const storyKey=r=>storyGroup(r)+'-'+(r.year||'nd');
 const storyBase={"acacia-light-gold":{"intro":"Акациевый мёд обычно мягкий. Попробуйте сначала ложку мёда отдельно, затем с долькой яблока.","taste":"Деликатный, без резкого послевкусия","scent":"Лёгкий, цветочный","plants":"Акация","link":"Сравнить сорта мёда","read":"/articles/honey-types/","shade":"Светло-золотой"},"acacia-snow-white":{"intro":"Акациевый мёд обычно мягкий. Попробуйте сначала ложку мёда отдельно, затем с долькой яблока.","taste":"Деликатный, без резкого послевкусия","scent":"Лёгкий, цветочный","plants":"Акация","link":"Сравнить сорта мёда","read":"/articles/honey-types/","shade":"Кипенно-белый"},"linden-shipov-les":{"intro":"Липовый мёд узнают по аромату липового цвета. С несладкой выпечкой легче почувствовать его мягкий вкус.","taste":"Обычно мягкий, без резкой горечи","scent":"Цветочный, липовый","plants":"Липа","link":"Сравнить сорта мёда","read":"/articles/honey-types/"},"linden-bashkir":{"intro":"Липовый мёд узнают по аромату липового цвета. С несладкой выпечкой легче почувствовать его мягкий вкус.","taste":"Обычно мягкий, без резкой горечи","scent":"Цветочный, липовый","plants":"Липа","link":"Сравнить сорта мёда","read":"/articles/honey-types/"},"buckwheat":{"intro":"Гречишный мёд обычно темнее акациевого. Если сравниваете несколько сортов, оставьте его напоследок.","taste":"Яркий, с долгим послевкусием","scent":"Насыщенный, тёплый","shade":"Обычно тёмно-янтарный","link":"Сравнить сорта мёда","read":"/articles/honey-types/"},"northern-light":{"intro":"В разнотравье соединяется нектар разных растений. Их сочетание меняется от года к году, поэтому два сбора могут заметно отличаться по вкусу.","plants":"Разнотравье","link":"Сравнить сорта мёда","read":"/articles/honey-types/","shade":"Светлый"},"northern-forest-dark":{"intro":"В разнотравье соединяется нектар разных растений. Их сочетание меняется от года к году, поэтому два сбора могут заметно отличаться по вкусу.","plants":"Лесное разнотравье","link":"Сравнить сорта мёда","read":"/articles/honey-types/","shade":"Тёмный"},"buckwheat-mixed":{"intro":"В разнотравье соединяется нектар разных растений. Их сочетание меняется от года к году, поэтому два сбора могут заметно отличаться по вкусу.","plants":"Гречиха и разнотравье","link":"Сравнить сорта мёда","read":"/articles/honey-types/","area":"Алтай"},"flower-mixed":{"intro":"В разнотравье соединяется нектар разных растений. Их сочетание меняется от года к году, поэтому два сбора могут заметно отличаться по вкусу.","plants":"Разнотравье","link":"Сравнить сорта мёда","read":"/articles/honey-types/","taste":"Обычно мягкий, цветочный","scent":"Лёгкий, цветочный"},"may-honey":{"intro":"В этом майском мёде сочетается нектар акации, черноклёна и цветущих садов. Пробуйте его небольшими порциями, чтобы различить оттенки.","plants":"Акация, черноклён, сады","link":"Сравнить сорта мёда","read":"/articles/honey-types/"},"maple-hawthorn":{"intro":"Майский сбор назван по двум растениям. Чтобы сравнить его с черноклёновым мёдом, попробуйте оба сорта по очереди.","plants":"Черноклён и боярышник","link":"Сравнить сорта мёда","read":"/articles/honey-types/"},"maple-honey":{"intro":"Для знакомства с сортом попробуйте небольшую порцию без добавок. Обратите внимание, как меняется вкус после первой ложки.","plants":"Черноклён","storage":"В плотно закрытой банке вдали от солнца","link":"Сравнить сорта мёда","read":"/articles/honey-types/"},"goldenrod":{"intro":"Для знакомства с сортом попробуйте небольшую порцию без добавок. Обратите внимание, как меняется вкус после первой ложки.","plants":"Золотарник","storage":"В плотно закрытой банке вдали от солнца","link":"Сравнить сорта мёда","read":"/articles/honey-types/"},"sainfoin":{"intro":"Для знакомства с сортом попробуйте небольшую порцию без добавок. Обратите внимание, как меняется вкус после первой ложки.","plants":"Эспарцет","storage":"В плотно закрытой банке вдали от солнца","link":"Сравнить сорта мёда","read":"/articles/honey-types/"},"comb-north":{"intro":"Мёд остаётся в восковых ячейках. Для подачи отделите небольшой кусочек сот и положите на блюдце.","format":"Мёд в сотах","link":"Как хранить мёд","read":"/articles/how-to-store-honey/"},"comb-blister":{"intro":"Мёд остаётся в восковых ячейках. Для подачи отделите небольшой кусочек сот и положите на блюдце.","format":"Соты в блистере","link":"Как хранить мёд","read":"/articles/how-to-store-honey/"},"comb-bucket":{"intro":"Мёд остаётся в восковых ячейках. Для подачи отделите небольшой кусочек сот и положите на блюдце.","format":"Две мини-рамки в ведёрке","link":"Как хранить мёд","read":"/articles/how-to-store-honey/","plants":"Гречиха"},"comb-buckwheat":{"intro":"Мёд остаётся в восковых ячейках. Для подачи отделите небольшой кусочек сот и положите на блюдце.","format":"Мини-рамка в картоне","link":"Как хранить мёд","read":"/articles/how-to-store-honey/","plants":"Гречиха"},"cream-northern":{"intro":"Крем-мёд удобно намазывать тонким слоем на тост или блин.","body":"Кремовая","format":"Крем-мёд","link":"Как хранить мёд","read":"/articles/how-to-store-honey/"},"cream-propolis-1":{"intro":"В этой серии доля прополиса указана в названии. При сравнении банок смотрите и на процент, и на массу.","ingredients":"Крем-мёд с прополисом 1%","body":"Кремовая","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/"},"cream-propolis-2":{"intro":"В этой серии доля прополиса указана в названии. При сравнении банок смотрите и на процент, и на массу.","ingredients":"Крем-мёд с прополисом 2%","body":"Кремовая","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/"},"cream-propolis-5":{"intro":"В этой серии доля прополиса указана в названии. При сравнении банок смотрите и на процент, и на массу.","ingredients":"Крем-мёд с прополисом 5%","body":"Кремовая","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/"},"perga":{"intro":"Перга получается из пыльцы, которую пчёлы укладывают в соты. После извлечения гранулы часто сохраняют форму ячеек.","format":"Гранулы","body":"Зернистая","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/"},"perga-dried":{"intro":"Перга получается из пыльцы, которую пчёлы укладывают в соты. После извлечения гранулы часто сохраняют форму ячеек.","format":"Подсушенная перга","body":"Зернистая","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/","taste":"С горчинкой"},"perga-raw":{"intro":"Перга получается из пыльцы, которую пчёлы укладывают в соты. После извлечения гранулы часто сохраняют форму ячеек.","format":"Несушёная перга","body":"Зернистая","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/","taste":"Без горчинки"},"comb-perga":{"intro":"Пчёлы укладывают пыльцу в восковые ячейки. Здесь перга остаётся в самих сотах.","format":"Перга в сотах","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/"},"perga-mix":{"intro":"В этом продукте перга соединена с мёдом. Если хотите попробовать пергу отдельно, выберите гранулы или пергу в сотах.","ingredients":"Мёд и перга","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/"},"honey-perga-paste":{"intro":"В этом продукте перга соединена с мёдом. Если хотите попробовать пергу отдельно, выберите гранулы или пергу в сотах.","ingredients":"Мёд и перга","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/","body":"Паста","taste":"Сладкий, с заметной нотой перги"},"pollen":{"intro":"Пчёлы собирают цветочную пыльцу и приносят её в улей небольшими комочками. Другое название продукта — обножка.","format":"Цветочная пыльца","body":"Мелкие гранулы","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/"},"pollen-frozen":{"intro":"Пчёлы собирают цветочную пыльцу и приносят её в улей небольшими комочками. Другое название продукта — обножка.","format":"Свежемороженая пыльца","body":"Мелкие гранулы","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/","storage":"Перед заказом уточните условия охлаждения при перевозке."},"propolis":{"intro":"Пчёлы используют прополис, чтобы заделывать небольшие щели в улье.","format":"Смолистый материал","scent":"Характерный, выраженный","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/"},"royal-jelly":{"intro":"Маточное молочко расфасовано в шприц. Перед заказом уточните условия хранения и перевозки.","format":"Шприц","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/"},"zabrus-may":{"intro":"Забрус — восковые крышечки, которыми пчёлы запечатывают ячейки с мёдом.","format":"Майский забрус","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/"},"zabrus-north":{"intro":"Забрус — восковые крышечки, которыми пчёлы запечатывают ячейки с мёдом.","format":"Северный забрус","link":"О продуктах пчеловодства","read":"/articles/bee-products-overview/"},"wax-moth-extract":{"intro":"Перед заказом уточните состав по этикетке и условия хранения.","format":"Экстракт восковой моли, 25%","link":"Статьи пасеки","read":"/articles/"},"drone-homogenate":{"intro":"Перед заказом свяжитесь с пасекой, чтобы уточнить фасовку и условия перевозки.","format":"Трутнёвый гомогенат","link":"Статьи пасеки","read":"/articles/"},"pumpkin":{"intro":"Для меньшего объёма выберите бутылку 250 мл, для большего — 500 мл. Материал бутылки указан в выбранном варианте.","format":"Тыквенное масло","link":"Статьи пасеки","read":"/articles/"}};
-const storyFields={area:'Место сбора',period:'Когда собрали',plants:'Медоносы',taste:'Вкус',scent:'Аромат',shade:'Цвет',body:'Текстура',finish:'Послевкусие',ingredients:'Состав',format:'Форма',storage:'Хранение',pairing:'С чем попробовать'};
+const storyFields={crystal:'Кристаллизация',notes:'Особенности сбора',area:'Место сбора',period:'Когда собрали',plants:'Медоносы',taste:'Вкус',scent:'Аромат',shade:'Цвет',body:'Текстура',finish:'Послевкусие',ingredients:'Состав',format:'Форма',storage:'Хранение',pairing:'С чем попробовать'};
 let published={};
 const readStories=()=>fetch('/dm-sbory.json',{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(7000)}).then(r=>r.ok?r.json():null).then(data=>{
  if(data?.schema===1&&data.entries&&typeof data.entries==='object')published=data.entries
@@ -392,18 +397,20 @@ function addStoryButton(one,container,current){
  open.prepend(icon);container.append(open)
 }
 function showStory(r,trigger){
- const modal=el('dialog','dm-story'),key=storyKey(r),kind=storyGroup(r),name=heading(r);
+ const modal=el('dialog','dm-story'),key=storyKey(r),kind=storyGroup(r),name=r.ed?.title||heading(r);
  modal.setAttribute('aria-label',name+(r.year?' · '+r.year:''));
  const close=button('×',()=>modal.close(),'dm-story-x');
  close.setAttribute('aria-label','Закрыть описание');close.autofocus=true;
  const product=el('div','dm-story-name');
  product.append(el('div','dm-caption',r.year?'Сбор '+r.year:(isHoney(r)?'Мёд с пасеки':'О продукте')),el('h2','',name));
  const head=node('header','dm-story-head',product,close);
- if(Object.hasOwn(pics,r.photo))head.prepend(picture(r));
+ if(r.ed?.imgs?.length||Object.hasOwn(pics,r.photo))head.prepend(picture(r));
  const content=el('div','dm-story-body'),footer=el('footer','dm-story-foot');
  const done=button('Вернуться к выбору',()=>modal.close(),'dm-story-return');
  const fill=()=>{
-  const base=storyBase[kind]||{},entry=lookupStory(key);
+  const base=storyBase[kind]||{},custom=r.ed?.stories?.[r.year||'Без года']||{};
+  const entry={...lookupStory(key),...custom};
+  if(r.ed?.desc!==undefined)entry.intro=r.ed.desc;
   content.replaceChildren();footer.replaceChildren();
   const block=(data,caption)=>{
    const pairs=Object.entries(storyFields).filter(([k])=>txtStory(data[k])&&(data===entry||!txtStory(entry[k])));
@@ -422,9 +429,11 @@ function showStory(r,trigger){
   const chosen=optionText(r).replace(/ · (19|20)\d\d$/,'');
   const desc=[chosen===name?'':chosen,outdated?'':rub(r.price)].filter(Boolean).join(' · ');
   if(desc)content.append(node('div','dm-story-pack',el('span','','Ваш выбор'),el('strong','',desc)));
-  const hasArticle=!!txtStory(entry.article);
-  const url=hasArticle?'/articles/?sbor='+encodeURIComponent(key):base.read||'/articles/';
-  const label=hasArticle?(isHoney(r)?'Больше информации о мёде':'Подробнее в статье'):base.link||'Статьи пасеки';
+  const doc=edition?.docs?.[custom.article||r.ed?.article];
+  const linked=doc&&!doc.hidden&&/^\/(articles|recipes|guide)\//.test(doc.path);
+  const hasArticle=!!txtStory(lookupStory(key).article);
+  const url=linked?doc.path:hasArticle?'/articles/?sbor='+encodeURIComponent(key):base.read||'/articles/';
+  const label=linked||hasArticle?(isHoney(r)?'Больше информации о мёде':'Подробнее в статье'):base.link||'Статьи пасеки';
   const read=href(label,url,'dm-story-link');
   read.target='_blank';read.rel='noopener';read.title='Откроется в новой вкладке';const arrow=el('span');arrow.setAttribute('aria-hidden','true');
   arrow.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg>';
@@ -439,6 +448,7 @@ function showStory(r,trigger){
  storyReady.then(()=>{if(modal.open&&Object.keys(lookupStory(key)).length)fill()})
 }
 async function renderStories(){
+ if(new URLSearchParams(location.search).has('publication'))return;
  if(!/^\/articles\/?$/.test(location.pathname))return;
  const main=document.querySelector('main#content');
  if(!main||main.querySelector('[data-dm-reading]'))return;
@@ -485,7 +495,7 @@ function list(host,src){
   const parts=normalize(q.value).trim().split(/\s+/),groups=new Map();
   for(let r of src){
    if(cat.value&&cat.value!==r.group||active.checked&&r.state!=='В наличии'||!parts.every(p=>normalize([seriesName(r),heading(r),styleOf(r),r.title,detail(r),r.group,wood(r)?optionText(r):"",wood(r)?['упаковка',packNote(r),shortSeries[heading(r)],heading(r)===boxes?'сотовый мёд соты бокс':heading(r)===baskets?'корзиночки корзина банки картон':heading(r)===spoons?'ложка':heading(r)==='Палочка'?'':'бочонки бочонок'].join(' '):''].join(' ')).includes(p)))continue;
-   const k=[seriesName(r),r.group].join('|');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)
+   const k=r.cardId||[seriesName(r),r.group].join('|');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)
   }
   const all=[...groups.values()],anchor=location.hash.slice(1);
   const match=g=>g.some(r=>r.photo===anchor||r.key===anchor);
@@ -514,7 +524,8 @@ function list(host,src){
    designSelect.setAttribute('aria-label','Исполнение');
    for(const style of styles)designSelect.add(new Option(style||'Стандартное',style));
    info.append(el('div','dm-caption',one.group),el('h3','',name));
-   if(hasStory(one))addStoryButton(one,info,()=>g[Number(sel.value)]);
+   if(one.ed?.desc)info.append(note(one.ed.desc));
+   if(hasStory(one)||one.ed?.article||one.ed?.stories)addStoryButton(one,info,()=>g[Number(sel.value)]);
    const specs=el('div','dm-spec'),origin=el('small','dm-origin');
    if(!isBarrel&&styles.length>1)info.append(designSelect);
    if(g.length>1)info.append(sel);
@@ -583,7 +594,7 @@ function renderCart(host){
  const box=el('div','dm-box'),form=el('section','dm-box dm-form');let sum=0,stale=false;
  for(let l of cash){
   const r=index.get(l.key),valid=r?.key===l.key&&same(r,l);
-  const desc=node('div','',el('h3','',valid&&wood(r)?heading(r):l.title),note(valid&&wood(r)?[styleOf(r),optionText(r)].filter(Boolean).join(' · '):detail(l)),note(l.state+' · '+rub(l.price)+' за шт.'));
+  const desc=node('div','',el('h3','',valid&&r.ed?.title?r.ed.title:valid&&wood(r)?heading(r):l.title),note(valid&&wood(r)?[styleOf(r),optionText(r)].filter(Boolean).join(' · '):detail(l)),note(l.state+' · '+rub(l.price)+' за шт.'));
   sum+=Math.round(l.price*100)*l.qty;
   if(!valid){stale=true;desc.append(warning(r?.buy?'Условия изменились. '+rub(r.price)+' · '+r.state:'Этот вариант сейчас недоступен.'));
    if(r?.buy)desc.append(button('Согласен с изменениями',()=>{
@@ -619,8 +630,32 @@ function renderCart(host){
 }
 function hydrate(){
  badge();renderStories().catch(()=>{});
+ const shelf=document.querySelector('.showcase.products');
+ if(shelf&&ready&&edition){
+  const links=[...shelf.querySelectorAll('a')];
+  if(!shelf.originalLinks)shelf.originalLinks=links.map(a=>a.cloneNode(true));
+  else links.splice(0,links.length,...shelf.originalLinks);
+  const featured=[...new Set(items.filter(r=>r.ed?.featured).map(r=>r.cardId))];
+  const paths={'Мёд':'honey','Крем-мёд':'honey','Сотовый мёд':'honey','С пасеки':'bee-products','Подарки':'sets','Тара и изделия':'packaging','Свечи':'candles'};
+  if(links.length){
+   const initial=links.map(a=>items.find(r=>r.photo===a.hash.slice(1))).filter(Boolean);
+   const ordered=[...featured.map(id=>items.find(r=>r.cardId===id)),...initial.filter(r=>!featured.includes(r.cardId))];
+   const template=links[0];shelf.replaceChildren();
+   for(const r of ordered.slice(0,Math.max(featured.length,links.length))){
+    const orig=links.find(a=>a.hash.slice(1)===r.photo);
+    const link=(orig||template).cloneNode(true);
+    link.removeAttribute('data-now');link.querySelectorAll('.dm-tip').forEach(t=>t.remove());
+    const title=link.querySelector('h3');
+    if(title&&(r.ed.title||!orig))title.textContent=seriesName(r);
+    const image=link.querySelector('img');
+    if(image&&(r.ed.imgs?.length||!orig)){const img=picture(r);img.className=image.className;img.alt=seriesName(r);image.replaceWith(img)}
+    if(!orig)link.href='/catalog/'+paths[r.group]+'/#'+r.key;
+    shelf.append(link)
+   }
+  }
+ }
  for(const a of document.querySelectorAll('.showcase.products a:not([data-now])')){
-  const id=a.hash.slice(1),pick=items.find(r=>r.photo===id&&r.buy);a.dataset.now='1';a.append(el('span','dm-tip',pick&&!outdated?[!pick.pack&&weightOf(pick),detail(pick),rub(pick.price),pick.state].filter(Boolean).join(' · '):'Смотреть варианты'))
+  const id=a.hash.slice(1),pick=items.find(r=>(r.photo===id||r.key===id)&&r.buy);a.dataset.now='1';a.append(el('span','dm-tip',pick&&!outdated?[!pick.pack&&weightOf(pick),detail(pick),rub(pick.price),pick.state].filter(Boolean).join(' · '):'Смотреть варианты'))
  }
  if(onCart()){
   document.documentElement.dataset.dmCart='';
@@ -644,7 +679,19 @@ function hydrate(){
 const PUBLIC_SHEET='1pqvHF81qcw5HzJMYyjmCdRVf5O7JdRWuFIGtfWnXSfY';
 const FEED='https://docs.google.com/spreadsheets/d/'+PUBLIC_SHEET+'/gviz/tq?gid=0&headers=1&range=A1%3AL1000';
 const SNAP='dobryymed:prices:1';
-let stamp='',outdated=false;
+let stamp='',outdated=false,edition=null;
+
+function editorial(list){
+
+ if(!edition)return list;
+ const links=new Map();
+ for(const [id,card] of Object.entries(edition.products))for(const key of card.keys)links.set(key,{id,card});
+ return list.filter(r=>{
+  const link=links.get(r.packCode?'pack-'+r.packCode:r.key);
+  if(!link||link.card.hidden)return false;
+  r.cardId=link.id;r.ed=link.card;return true
+ })
+}
 function decodeTable(res){
  if(res?.status!=='ok')throw Error('catalog');
  const {cols,rows}=res.table;
@@ -681,7 +728,7 @@ function showPrices(v){
  const lag=Date.now()-Date.parse(v.time.replace(' ','T')+'+03:00');
  outdated=!(lag>=-300000&&lag<=27*3600000);
  items=v.grid.map(([key,title,pack,group,year,price,state,buy,photo])=>({key,title,pack,group,year,price,state:outdated?'Уточнить наличие':state,buy:!outdated&&buy==='ДА',photo}));
- items=withPackaging(items);
+ items=editorial(withPackaging(items));
  index=new Map(items.map(r=>[r.key,r]));
  // Старый заказ после появления варианта в основной выгрузке подлежит повторной проверке.
  for(const r of items)if(r.packCode&&!r.retailDate)index.set('pack-'+r.packCode,r);
@@ -712,6 +759,7 @@ async function start(){
  const next=remote().then(verified).catch(()=>null);
  const local=await Promise.allSettled([Promise.resolve().then(()=>verified(JSON.parse(localStorage.getItem(SNAP)))),fetch('/dm-catalog.json',{credentials:'omit',cache:'no-cache'}).then(r=>r.json()).then(verified)]);
  retail=await retailReady;
+ edition=await window.dmEditionReady;
  const snapshot=local.map(r=>r.value).filter(Boolean).sort((a,b)=>b.time.localeCompare(a.time))[0];
  if(snapshot){showPrices(snapshot);document.documentElement.dataset.dmSource='local'}
  else {const v=await next;if(v)showPrices(v)}

@@ -1,5 +1,6 @@
-(() => {
+(async () => {
   'use strict';
+  const edition=await window.dmEditionReady;
   const hero = document.querySelector('.hero');
   if (!hero) return;
   const image = hero.querySelector('.scene img');
@@ -10,6 +11,10 @@
     ['/images/landing/apiary-1536.webp', '/images/landing/apiary-720.webp 720w, /images/landing/apiary-1536.webp 1536w', 'Разноцветные ульи нашей северной пасеки'],
     ['/images/landing/family-harvest-1536.webp', '/images/landing/family-harvest-720.webp 720w, /images/landing/family-harvest-1536.webp 1536w', 'Ларионовы на сборе мёда']
   ];
+  if(edition?.pages.home?.imgs?.length){
+    slides.splice(0,slides.length,...edition.pages.home.imgs.map((src,i)=>[src,'',image.alt+' · '+(i+1)]));
+    counter.textContent='01　/　'+String(slides.length).padStart(2,'0');
+  }
   let active = 0, pending = 0, request = 0;
   const pad = n => String(n).padStart(2, '0');
   function step(dir) {
@@ -45,5 +50,5 @@
       step(e.key === 'ArrowRight' ? 1 : -1);
     }
   });
-  controls.hidden = false;
+  controls.hidden = slides.length<2;
 })();

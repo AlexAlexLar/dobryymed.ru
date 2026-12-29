@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'">
+<title>Вход и публикация · Добрый мёд</title>
+<link rel="stylesheet" href="panel.css"><link rel="icon" href="/images/mark.webp"></head>
+<body><main class="manual stack">
+<a class="logo" href="./"><img src="/images/mark.webp" alt="">Добрый мёд</a>
+<h1>Как работать с пультом</h1>
+<section class="paper stack"><h2>Первый вход</h2>
+<p>Саша, откройте GitHub под учётной записью <b>AlexAlexLar</b>. На телефоне и компьютере можно использовать разные ключи, чтобы при потере устройства отозвать только его доступ.</p>
+<ol>
+<li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">создание fine-grained token</a>. Если GitHub запросит подтверждение входа, пройдите его на github.com.</li>
+<li>В поле <b>Token name</b> укажите «Пульт пасеки» и название устройства. В <b>Resource owner</b> выберите AlexAlexLar. Ограничьте срок действия, например 30 днями.</li>
+<li>В <b>Repository access → Only select repositories</b> выберите только <b>AlexAlexLar/dobryymed.ru</b>.</li>
+<li>В <b>Permissions → Add permissions → Contents</b> выберите <b>Read and write</b>. Оставьте автоматическое чтение Metadata. Других прав давать не нужно.</li>
+<li>Нажмите <b>Generate token</b> и сохраните ключ в личном менеджере паролей. Открывайте пульт по адресу <b>https://dobryymed.ru/pult/</b>. Вставьте ключ в поле входа и очистите буфер обмена.</li>
+</ol>
+<p><b>Ключ даёт право изменять файлы сайта.</b> Не пересылайте его в чат и не сохраняйте в таблицах. Пульт отправляет ключ только в API GitHub и забывает его после выхода или обновления страницы. При утрате сразу <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener noreferrer">удалите ключ в GitHub</a> и выпустите новый.</p>
+</section>
+<section class="paper stack"><h2>Обновить витрину</h2>
+<p>В каталоге откройте товар. Во вкладке «Фото» загрузите снимки, выберите обложку и порядок. Во вкладке «Сборы» проверьте год и заполните характеристики. Нажмите «Предпросмотр», затем «Сохранить».</p>
+<p>Для новой фасовки сначала включите товар в «Прорыве» и укажите розничную цену. После выгрузки в разделе «Синхронизация» нажмите «Сверить», выберите строку и свяжите её с существующей карточкой или создайте новую. Цены и остатки меняются в учёте. Сверка перечитывает последнюю выгрузку.</p>
+<p>Вверху нажмите «Опубликовать». Проверьте перечень изменений и нажмите «Опубликовать на сайте». Через несколько минут нажмите «Проверить публикацию». Откройте страницу покупателя и проверьте результат. Черновики и исходные фото хранятся в этом браузере. На сайт уходят только выбранные фотографии в WebP или JPEG и опубликованные материалы.</p>
+<p>На телефоне другие разделы открываются через «Ещё». Чтобы выйти, нажмите на инициалы «АЛ» вверху справа и выберите «Выйти». На другом устройстве войдите заново, чтобы увидеть уже опубликованные изменения.</p>
+</section>
+<section class="paper stack"><h2>Если ошиблись</h2>
+<p>Откройте «Историю» на том же устройстве, восстановите предыдущую версию и снова опубликуйте. У скрытых товаров и статей остаются публичные файлы и история GitHub. Не загружайте личные данные и закрытые документы.</p>
+<p>Если с другого устройства уже опубликовали правки, пульт предложит сверить версии. Скопируйте нужные местные изменения до сброса. История сайта доступна <a href="https://github.com/AlexAlexLar/dobryymed.ru/commits/main/" target="_blank" rel="noopener noreferrer">в GitHub</a>.</p></section>
+<a href="./" class="btn main">Перейти в пульт</a>
+</main></body></html>

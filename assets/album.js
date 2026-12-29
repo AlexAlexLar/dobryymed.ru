@@ -1,5 +1,6 @@
-(() => {
+(async () => {
   'use strict';
+  const edition=await window.dmEditionReady;
   const album = document.querySelector('#gallery dialog');
   if (!album) return;
   const photo = new Image();
