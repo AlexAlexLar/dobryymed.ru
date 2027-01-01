@@ -227,6 +227,8 @@ function decodeTable(res){
 }
 async function verified(v){
  if(!v||!Array.isArray(v.grid)||!v.grid.length||v.grid.length>999||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(v.time)||!/^[a-f0-9]{16}$/.test(v.version))throw Error('snapshot');
+ const at=Date.parse(v.time.replace(' ','T')+'+03:00');
+ if(!Number.isFinite(at)||at>Date.now()+300000||new Date(at+10800000).toISOString().slice(0,19).replace('T',' ')!==v.time)throw Error('timestamp');
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v.grid)));
  if(Array.from(new Uint8Array(digest).slice(0,8),n=>n.toString(16).padStart(2,'0')).join('')!==v.version)throw Error('integrity');
  const ids=new Set();
@@ -257,7 +259,7 @@ async function load(){
  const all=withPackaging(v.grid.map(([key,title,pack,group,year,price,state,buy,photo])=>({key,title,pack,group,year,price,state,buy,photo})));
  const rows=all.map(r=>({key:r.packCode?'pack-'+r.packCode:r.key,sku:r.key,label:optionText(r),group:r.group,title:r.title,price:r.price,state:r.state,year:r.year,pic:(pics[r.photo]||'').replace('/thumb/','/'),extra:!!r.retailDate}));
  if(new Set(rows.map(r=>r.key)).size!==rows.length)throw Error('Повторяются ключи в выгрузке. Проверьте связи в «Прорыве».');
- return {rows,online:!!live.value&&v.version===live.value.version,time:v.time,version:v.version}
+ return {rows,online:v===live.value,time:v.time,version:v.version}
 }
 return {load}
 })();

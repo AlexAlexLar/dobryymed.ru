@@ -352,6 +352,7 @@ function choice(r,q){
 }
 function same(r,l){return r&&r.buy&&r.year===l.year&&r.pack===l.pack&&r.title===l.title&&r.price===l.price&&r.state===l.state}
 function plus(r){
+ if(expireIfNeeded()||outdated)return;
  if(!cacheOK||busy){location.assign('/cart/');return}
  let t=cash.find(q=>q.key===r.key);
  if(t&&!same(r,t)){location.assign('/cart/');return}
@@ -617,6 +618,7 @@ function renderCart(host){
  const lines=()=>['Здравствуйте! Хочу заказать продукцию пасеки.',...cash.map((v,i)=>(i+1)+'. '+orderLabel(index.get(v.key))+' — '+v.qty+' шт. × '+rub(v.price)+(v.state==='Наполнение под заказ'?' (под заказ)':'')),'Итого без доставки — '+rub(sum/100)+'.','Подтвердите, пожалуйста, наличие и стоимость доставки.'].join('\n');
  const feedback=el('div','dm-note');feedback.setAttribute('role','status');
  const copy=button('Скопировать заказ',async()=>{
+   if(expireIfNeeded()||outdated)return;
    try{await navigator.clipboard.writeText(lines());feedback.textContent='Список скопирован. Вставьте его в сообщение пасеке.'}
    catch{const text=el('textarea','dm-copy');text.value=lines();text.readOnly=true;text.rows=6;text.setAttribute('aria-label','Текст заказа');feedback.replaceChildren('Скопируйте выделенный текст',text);text.focus();text.select()}
  },'dm-copy-btn');
@@ -624,6 +626,7 @@ function renderCart(host){
  const draft=encodeURIComponent(lines()),short=draft.length<=3500;
  const tg=external('Написать в Telegram ↗',telegram+(short?'?text='+draft:''));
  const wa=external('Написать в WhatsApp ↗','https://wa.me/79210935990'+(short?'?text='+draft:''));
+ if(short)for(const link of [tg,wa])link.onclick=link.onauxclick=e=>{if(expireIfNeeded()||outdated)e.preventDefault()};
  const max=external('Написать в MAX ↗','https://max.ru/u/f9LHodD0cOLqatKL66jC-o9M0VfbMkz45EPceX6uCOBDM0S9ViB8JscWGXI');
  const vk=external('Написать в ВК ↗','https://vk.me/dobryjmedru');
  form.append(phone,copy,feedback,note(short?'В Telegram и WhatsApp откроется черновик. Для MAX и ВК скопируйте заказ и вставьте его в чат.':'Скопируйте длинный заказ и вставьте его в выбранный чат.'),tg,max,wa,vk,note('Заказ сохранён на этом устройстве. Для оформления отправьте сообщение или позвоните.'));
@@ -679,7 +682,10 @@ function hydrate(){
 const PUBLIC_SHEET='1pqvHF81qcw5HzJMYyjmCdRVf5O7JdRWuFIGtfWnXSfY';
 const FEED='https://docs.google.com/spreadsheets/d/'+PUBLIC_SHEET+'/gviz/tq?gid=0&headers=1&range=A1%3AL1000';
 const SNAP='dobryymed:prices:1';
-let stamp='',outdated=false,edition=null;
+let stamp='',outdated=false,edition=null,activeSnapshot,expiryTimer;
+const maxAge=27*3600000;
+const age=()=>Date.now()-Date.parse(stamp.replace(' ','T')+'+03:00');
+const expired=lag=>!(lag>=-300000&&lag<=maxAge);
 
 function editorial(list){
 
@@ -702,6 +708,8 @@ function decodeTable(res){
 }
 async function verified(v){
  if(!v||!Array.isArray(v.grid)||!v.grid.length||v.grid.length>999||!/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(v.time)||!/^[a-f0-9]{16}$/.test(v.version))throw Error('snapshot');
+ const at=Date.parse(v.time.replace(' ','T')+'+03:00');
+ if(!Number.isFinite(at)||at>Date.now()+300000||new Date(at+10800000).toISOString().slice(0,19).replace('T',' ')!==v.time)throw Error('timestamp');
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(v.grid)));
  if(Array.from(new Uint8Array(digest).slice(0,8),n=>n.toString(16).padStart(2,'0')).join('')!==v.version)throw Error('integrity');
  const ids=new Set();
@@ -723,10 +731,17 @@ async function remote(){
    document.head.append(tag)
  })
 }
+// Вкладка может проснуться после истечения срока, пока ответ Google ещё не получен.
+function expireIfNeeded(){
+ if(!ready||outdated||!expired(age()))return false;
+ renderPrices(activeSnapshot);return true
+}
 function showPrices(v){
- stamp=v.time;
- const lag=Date.now()-Date.parse(v.time.replace(' ','T')+'+03:00');
- outdated=!(lag>=-300000&&lag<=27*3600000);
+ activeSnapshot=v;stamp=v.time;
+ const lag=age();
+ outdated=expired(lag);
+ clearTimeout(expiryTimer);
+ if(!outdated)expiryTimer=setTimeout(expireIfNeeded,maxAge-lag+1);
  items=v.grid.map(([key,title,pack,group,year,price,state,buy,photo])=>({key,title,pack,group,year,price,state:outdated?'Уточнить наличие':state,buy:!outdated&&buy==='ДА',photo}));
  items=editorial(withPackaging(items));
  index=new Map(items.map(r=>[r.key,r]));
@@ -740,13 +755,33 @@ function schedule(){
  const ts=stamp.slice(0,10).split('-').reverse().join('.')+' в '+stamp.slice(11,16)+' МСК';
  return outdated?warning('Последнее обновление '+ts+'. Уточните актуальные цены и наличие по телефону.'):note('Основной каталог обновлён '+ts+'.')
 }
+async function siteBackup(){
+ const response=await fetch('/dm-catalog.json',{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(6000)});
+ if(!response.ok)throw Error('backup');
+ return verified(await response.json())
+}
+function remember(snapshot){
+ try{localStorage.setItem(SNAP,JSON.stringify(snapshot))}catch{}
+}
 async function refresh(received){
- const fresh=received||await verified(await remote());
- if(fresh.time<stamp)return;
- try{localStorage.setItem(SNAP,JSON.stringify(fresh))}catch{}
- const changed=!ready||fresh.version!==document.documentElement.dataset.snapshot||outdated;
- showPrices(fresh);document.documentElement.dataset.dmSource='sheet';
- if(!changed){
+ expireIfNeeded();
+ let fresh=received,source='sheet';
+ if(!fresh){
+  try{fresh=await verified(await remote())}catch{}
+  if(!fresh||fresh.time<stamp||expired(Date.now()-Date.parse(fresh.time.replace(' ','T')+'+03:00'))){
+   const backup=await siteBackup().catch(()=>null);
+   if(backup&&(!fresh||backup.time>fresh.time)){fresh=backup;source='local'}
+  }
+ }
+ if(!fresh||fresh.time<stamp){expireIfNeeded();return}
+ remember(fresh);
+ document.documentElement.dataset.dmSource=source;
+ renderPrices(fresh)
+}
+function renderPrices(fresh){
+ const changed=!ready||fresh.version!==document.documentElement.dataset.snapshot,previous=outdated;
+ showPrices(fresh);
+ if(!changed&&previous===outdated){
   for(const s of document.querySelectorAll('[data-dm-time]'))s.replaceChildren(schedule());
   return
  }
@@ -757,11 +792,11 @@ async function refresh(received){
 async function start(){
  load();badge();
  const next=remote().then(verified).catch(()=>null);
- const local=await Promise.allSettled([Promise.resolve().then(()=>verified(JSON.parse(localStorage.getItem(SNAP)))),fetch('/dm-catalog.json',{credentials:'omit',cache:'no-cache'}).then(r=>r.json()).then(verified)]);
+ const local=await Promise.allSettled([Promise.resolve().then(()=>verified(JSON.parse(localStorage.getItem(SNAP)))),siteBackup()]);
  retail=await retailReady;
  edition=await window.dmEditionReady;
  const snapshot=local.map(r=>r.value).filter(Boolean).sort((a,b)=>b.time.localeCompare(a.time))[0];
- if(snapshot){showPrices(snapshot);document.documentElement.dataset.dmSource='local'}
+ if(snapshot){showPrices(snapshot);document.documentElement.dataset.dmSource='local';if(snapshot===local[1].value)remember(snapshot)}
  else {const v=await next;if(v)showPrices(v)}
  document.documentElement.dataset.dm='1';hydrate();
  let tick;

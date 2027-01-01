@@ -1,0 +1,37 @@
+name: Резерв каталога
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/catalog-backup.cjs'
+      - '.github/workflows/catalog-backup.yml'
+
+permissions: {}
+concurrency:
+  group: catalog-backup-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'AlexAlexLar/dobryymed.ru' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - name: Загрузить проверку каталога
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/catalog-backup.cjs
+      - name: Сверить публичную выгрузку и проверить публикацию на сайте
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/catalog-backup.cjs --publish
